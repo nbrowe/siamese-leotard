@@ -5,6 +5,7 @@ it waiting for images to build.
 
 ## 1. Move the repo
 
+- [ ] Make sure the course is merged into `main`. Until it is, `main` has only a README.
 - [ ] Copy the repo to your network. A bundle keeps the whole history in one file:
 
   ```bash
@@ -50,7 +51,13 @@ it waiting for images to build.
 
 ## 5. Publish the website
 
-- [ ] Commit your changes and push `main` to the `railcar` project.
+- [ ] Commit your changes. Then point your copy at the `railcar` project instead of the bundle, and push it:
+
+  ```bash
+  git remote set-url origin git@gitlab.example.com:training/railcar.git
+  git push -u origin main
+  ```
+
 - [ ] Select **Build > Pipelines** and wait for `publish-site` to pass.
 - [ ] Select **Settings > General** and expand **Visibility, project features, permissions**. Set **Pages** to **Everyone with access**. If people still have to sign in, your server may not
   allow public Pages sites.

@@ -37,7 +37,7 @@ The [advanced labs](course/advanced-git.md) are for people who finish early, or 
 - **Day 2:** Ask "what did each person want?" before anyone touches a conflict. Let the class keep the wrong side and watch the test fail. It's more
   convincing than telling them.
 - **Day 3:** Use blame on a real project that people know, and read the commit message out loud. If it's useless, you've made the case for good ones.
-- **Day 4:** A rejected push is GitLab protecting someone's work. Nobody needs `--force` in this course, except in the `filter-repo` lab.
+- **Day 4:** A rejected push is GitLab protecting someone's work. Nobody needs `git push --force` in this course, except in the `filter-repo` lab.
 - **Day 5:** Break something on purpose and fix it in front of everyone.
 
 ## Where people get stuck

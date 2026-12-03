@@ -15,9 +15,12 @@ Then make a safety copy of your commits. This costs nothing, and you can delete 
 git branch backup
 ```
 
+If Git says that `backup` already exists, use another name, such as `backup-2`.
+
 A branch saves only what you've committed. If you have edits you care about, copy those files somewhere else too.
 
-**Don't use `--force` to get out of trouble.** It can turn your problem into everyone's problem.
+**Don't use `--force` to get out of trouble.** It can turn your problem into everyone's problem. The one exception on this page is `git branch
+--force`, which changes only your own computer.
 
 ## Undo changes you haven't committed
 
@@ -39,7 +42,11 @@ Your edits are still in the file. They just won't be in your next commit.
 
 ### I deleted a file
 
-If you haven't committed yet, run `git restore pump.adb`.
+If you haven't committed yet, this brings it back, even if you used `git rm`:
+
+```bash
+git restore --staged --worktree pump.adb
+```
 
 If the deletion is already in a commit, find that commit, then get the file from the one before it:
 
@@ -92,26 +99,30 @@ git push
 
 Everyone's history stays intact, and the change is gone. To undo an older commit, use its ID instead of `HEAD`.
 
+If your last commit is a merge, ask for help first. Neither of these works well on merges.
+
 ### I committed to main by mistake
 
-If you haven't pushed, move the commit to a new branch, then put `main` back:
+If you've pushed, undo it with `git revert`, as described above. If you haven't, choose where the commit belongs.
+
+**On a new branch:** create one. It takes all of your commits with it:
 
 ```bash
 git switch -c my-branch
-git branch --force main origin/main
 ```
 
-To check, run `git log --oneline main`. Your commit shouldn't be there.
-
-If the commit belongs on a branch that already exists, copy it there instead:
+**On a branch that already exists:** copy the commit there. If you made several, copy each one by its ID, oldest first:
 
 ```bash
 git switch my-branch
 git cherry-pick main
-git branch --force main origin/main
 ```
 
-This copies only the latest commit on `main`. If you made several, copy each one by its ID, oldest first.
+Now run `git log --oneline` and **make sure that all of your commits are listed**. Only then, put `main` back to match the server:
+
+```bash
+git branch --force main origin/main
+```
 
 ## Find lost work
 
@@ -137,7 +148,9 @@ because Git will eventually delete it.
 
 ### I'm stuck in a merge, a rebase, or a cherry-pick
 
-Cancel it, and go back to where you were before you started:
+Cancel it, and go back to where you were before you started.
+
+**This throws away anything you've edited since then, so copy those files somewhere else first.**
 
 | What you're in the middle of | Command |
 |---|---|
@@ -184,10 +197,11 @@ The [rejected push lab](../labs/rejected-push/README.md) lets you practice these
 
 1. **Change the password now**, before you do anything in Git.
 2. If you've pushed, tell your administrator. Assume that someone has seen it.
-3. If you haven't pushed, remove the secret from the file. If it's in your last commit, stage the file and run `git commit --amend
-   --no-edit`.
-4. If it's already on the server, a maintainer may need to remove it from the project's history. [Advanced
-   Git](advanced-git.md) explains how.
+3. If you haven't pushed, and the secret is only in your last commit, remove it from the file. Then stage the file and run
+   `git commit --amend --no-edit`.
+4. If you haven't pushed, but the secret is in an older commit, **don't push**. Removing it from the file now leaves it in the history. Ask for help.
+5. If it's already on the server, ask the project's owner to remove it. In GitLab, that's **Remove blobs** or **Redact text**, in **Settings > Repository >
+   Repository maintenance**.
 
 ### My copy is such a mess that I want to start again
 

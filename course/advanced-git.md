@@ -8,7 +8,7 @@ come back when you recognize the problem.
 | Something used to work, and nobody knows which change broke it | Bisect | [bisect](../labs/bisect/README.md) |
 | You need to store large files, such as recordings or test data | Git LFS | [lfs](../labs/lfs/README.md) |
 | You need to work on two branches at the same time | Worktrees | [worktree](../labs/worktree/README.md) |
-| A file has to be removed from the project's whole history | `git filter-repo` | [filter-repo](../labs/filter-repo/README.md) |
+| An enormous file has to be removed from the project's whole history | `git filter-repo` | [filter-repo](../labs/filter-repo/README.md) |
 
 You should be comfortable with Modules 1 and 2 first.
 
@@ -68,15 +68,17 @@ The first line creates the folder and the branch. The second deletes the folder 
 A stash, which Module 2 covers, is better for a quick interruption. A worktree is better when the interruption will take a while, or when your
 project takes a long time to build.
 
-## Remove a file from history
+## Remove a large file from history
 
-Deleting a file doesn't remove it from older commits. If someone commits a password or an enormous file, `git filter-repo` can rewrite history
-as if it had never been there:
+Deleting a file doesn't remove it from older commits, so every clone still downloads it. If someone commits an enormous file by mistake, `git filter-repo` can
+rewrite history as if it had never been there:
 
 ```bash
-git filter-repo --invert-paths --path passwords.txt
+git filter-repo --invert-paths --path recording.wav
 ```
 
-**Don't do this by yourself.** It replaces every commit made since the file was added, so everyone has to throw away their clones and make new
-ones. Agree on it with your project's maintainers first. If the file had a password in it, change the password before anything else, because you
-can't take back a copy that someone already has.
+**Don't do this by yourself.** It replaces the commits made since the file was added, so everyone has to throw away their clones and make new ones. Agree on it with
+your project's maintainers first.
+
+**Don't use it for passwords or other secrets.** GitLab keeps copies of old changes in its database, where the secret could still be seen. Change the password first,
+then have the project's owner use **Remove blobs** or **Redact text**, in **Settings > Repository > Repository maintenance**.
