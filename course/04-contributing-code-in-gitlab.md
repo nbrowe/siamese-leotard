@@ -117,7 +117,7 @@ git push -u origin add-sam
 GitLab starts building and testing your branch. Module 5 explains how that works. If it fails, fix the problem before you ask
 anyone to review.
 
-Ask for a review by choosing a reviewer on the right side of the page. If they ask for a change, make it on the same branch,
+Ask for a review by choosing a reviewer on the right side of the page. If you can't choose one, ask a maintainer. If they ask for a change, make it on the same branch,
 commit it, and push. The merge request updates itself, so you never need to open a second one.
 
 Comments on your code are about the code, not about you. If you disagree with one, say why. If you don't understand it, ask.
@@ -154,7 +154,6 @@ save.
 | `/label ~bug` | Adds a label |
 | `/draft` and `/ready` | Marks a merge request as unfinished, or as ready for review |
 | `/approve` | Approves a merge request |
-| `/rebase` | Rebases a merge request on the latest target branch |
 | `/estimate 4h` | Records how long you expect the work to take |
 | `/spend 1h 30m` | Records time you've spent |
 
@@ -202,7 +201,7 @@ change is large.
 | Nobody has seen your merge request | Check that it's in the original project, not in your fork, and that you've chosen a reviewer. |
 | Your merge request includes changes that aren't yours | Your branch may have started from an old `main`. Update your fork, then merge `main` into your branch. |
 | Your fork has only one branch | You chose **Only the default branch**. Run `git fetch upstream` to get the others from the original project. |
-| Git won't delete a branch and says it "is not fully merged" | GitLab may have combined your commits into one. If the merge request says **Merged**, it's safe to run `git branch -D <branch>`. |
+| Git won't delete a branch and says it "is not fully merged" | Stop and check, because the branch may have work you never pushed. Run `git log --oneline <branch>`. If the merge request says **Merged** and lists all of your commits, it's safe to run `git branch -D <branch>`. |
 
 ## The lab
 

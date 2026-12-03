@@ -198,7 +198,15 @@ request.
 You're halfway through a change when someone needs a quick fix. You aren't ready to commit, but you need a clean copy
 to work from. Run `git stash`, and Git puts your changes away and restores your files to the last commit.
 
-Make the fix on its own branch. When you're done, go back to the branch you were on and run `git stash pop` to bring
+Next, start the fix from the latest `main`, so that your unfinished commits don't come along:
+
+```bash
+git switch main
+git pull
+git switch -c urgent-fix
+```
+
+When you're done, go back to the branch you were on and run `git stash pop` to bring
 your changes back. A stash is easy to forget, so use it for minutes or hours, and commit anything you need to keep for
 longer. New files aren't included unless you run `git stash -u`.
 
@@ -251,11 +259,11 @@ they can't write the third version for you. In the example above, every one of t
 | You committed to `main` instead of a branch | If you haven't pushed, run `git switch -c <branch>` to take the commit with you. Then run `git branch --force main origin/main` to put `main` back. |
 | You committed a file that still has conflict markers | Edit the file to remove them, test it, and make another commit. Searching for `<<<<<<<` finds any that are left. |
 | You kept one side of a conflict and a test fails | You probably removed something the other person needed. Read their commit with `git log -p`, then write a version that does both. |
-| You committed files that the build created | Add their names to a file called `.gitignore`, so that Git stops offering them. Then run `git rm --cached <file>` for each one and commit. |
+| You committed files that the build created | Add their names to a file called `.gitignore`, so that Git stops offering them. Then run `git rm --cached <file>` for each one, or `git rm -r --cached <folder>` for a folder, and commit. |
 | You can't switch branches because your changes would be overwritten | Commit your changes or stash them first. |
 | `git fetch --tags` says it "would clobber existing tag" | Your tag and the server's are different. Run `git tag -d <name>`, then `git fetch --tags` to get the server's. |
 | You lost a commit | Run `git reflog` to find it, then `git branch <name> <commit>` to bring it back. |
-| `git pull` printed a long warning about "divergent branches" | Older versions of Git do this every time. It's only a suggestion, and the pull still works. |
+| `git pull` printed a long warning about "divergent branches" | You and a coworker may both have new commits. Run `git pull --no-rebase --no-edit` instead, which works on every version of Git. |
 
 ## The lab
 

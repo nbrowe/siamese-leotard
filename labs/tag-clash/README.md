@@ -32,7 +32,7 @@ cd ~/railcar-labs/tag-clash/work
    ! [rejected]        v1.0 -> v1.0 (already exists)
    ```
 
-3. Run `git log --oneline --graph --all` to see both commits. Your `v1.0` tag is on "Prepare
+3. Run `git fetch` to get Dana's commit, then `git log --oneline --graph --all` to see both. Your `v1.0` tag is on "Prepare
    release", but Dana released "Fix top speed".
 
 ## Decide which tag to keep

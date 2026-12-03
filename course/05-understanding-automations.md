@@ -87,7 +87,7 @@ in the lab.
 
 #### 1. Find the job that failed
 
-In your fork, select **Build > Pipelines**. Select the failed pipeline to see its jobs, then select the job with the red mark. This
+In `training/switchyard`, select **Build > Pipelines**. Find the failed pipeline for `broken-pipeline` and select it to see its jobs, then select the job with the red mark. This
 opens the **job log**.
 
 Logs can be long, so look for the first error instead of the last. Later errors are often caused by the first one:
