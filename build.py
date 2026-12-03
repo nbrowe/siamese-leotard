@@ -20,6 +20,9 @@ PAGES = [
     "index.md",
     "01-getting-familiar-with-git.md",
     "02-developing-and-testing-with-git.md",
+    "03-navigating-gitlab.md",
+    "04-contributing-code-in-gitlab.md",
+    "05-understanding-automations.md",
 ]
 
 ROOT = Path(__file__).resolve().parent

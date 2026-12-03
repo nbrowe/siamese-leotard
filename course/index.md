@@ -10,6 +10,9 @@ run in practice folders on your computer, so you can't break real work.
 
 1. [Getting familiar with Git](01-getting-familiar-with-git.md)
 2. [Developing and testing with Git](02-developing-and-testing-with-git.md)
+3. [Navigating GitLab](03-navigating-gitlab.md)
+4. [Contributing code in GitLab](04-contributing-code-in-gitlab.md)
+5. [Understanding automations](05-understanding-automations.md)
 
 ## Get the labs
 
