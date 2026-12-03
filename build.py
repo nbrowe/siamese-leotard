@@ -33,8 +33,9 @@ REPO_URL = os.environ.get(
 
 # Markdown that GitLab and Python-Markdown would show differently.
 MISMATCHES = {
-    r"^[ \t]+```": "code blocks can't be indented or inside a list",
+    r"^[ \t]+(```|~~~)": "code blocks can't be indented or inside a list",
     r"^ {1,3}([-*]|\d+\.) ": "indent nested lists by 4 spaces",
+    r"^\n {1,3}\S": "indent paragraphs in lists by 4 spaces",
     r"^(?![-*] |[#>|\s]|\d+\. ).+\n([-*]|\d+\.) ": "put a blank line before a list",
 }
 
@@ -63,6 +64,14 @@ def fix_link(page, link):
     return f"{REPO_URL}/-/{kind}/main/{path_in_repo}{hash_mark}{heading}"
 
 
+def fix_image(page, link):
+    """Return the web address for an image, which must be in site/."""
+    target = (COURSE / link).resolve()
+    if SITE not in target.parents or not target.exists():
+        sys.exit(f"{page}: images must be files in site/images/: {link}")
+    return target.relative_to(SITE).as_posix()
+
+
 def place_demo(page, name):
     """Return the HTML that shows the animation called name."""
     if not (SITE / "demos" / f"{name}.js").exists():
@@ -80,6 +89,11 @@ def render(page):
     html = re.sub(
         r'href="([^"]+)"',
         lambda match: f'href="{fix_link(page, match[1])}"',
+        html,
+    )
+    html = re.sub(
+        r'src="([^"]+)"',
+        lambda match: f'src="{fix_image(page, match[1])}"',
         html,
     )
     return re.sub(

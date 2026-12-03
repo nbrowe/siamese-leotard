@@ -20,8 +20,14 @@ A few kinds of Markdown look different in GitLab and on the website. The build s
 and tells you if you use one:
 
 - Put a blank line before a list.
-- Indent nested lists by 4 spaces.
+- Indent nested lists, and extra paragraphs inside lists, by 4 spaces.
 - Don't indent code blocks or put them inside lists.
+
+Put images in `site/images/`, and add them to a page like this:
+
+```markdown
+![What the picture shows](../site/images/example.png)
+```
 
 ## Edit an animation
 

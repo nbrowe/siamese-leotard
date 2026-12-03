@@ -52,10 +52,22 @@ expect_text 01-getting-familiar-with-git.html \
   '<script src="demos/edit-commit-push.js">' "animations"
 expect_text everything.html 'data-demo="edit-commit-push"' "everything page"
 
+fresh_copy
+mkdir "$work/copy/site/images"
+touch "$work/copy/site/images/x.png"
+printf '\n![x](../site/images/x.png)\n' >> "$work/copy/course/index.md"
+expect_text index.html 'src="images/x.png"' "images"
+
 expect_error '[x](missing.md)' 'link to missing file: missing.md'
 expect_error '<!-- demo: missing -->' 'no animation called missing'
 expect_error '1. Run this:\n\n    ```bash\n    ls\n    ```' \
   "code blocks can't be indented"
+expect_error '1. Run this:\n\n    ~~~\n    ls\n    ~~~' \
+  "code blocks can't be indented"
+expect_error '1. One\n\n   More about it.' 'indent paragraphs in lists by 4 spaces'
+expect_error '![x](missing.png)' 'images must be files in site/images/'
+expect_error '![x](https://example.com/x.png)' \
+  'images must be files in site/images/'
 expect_error '- one\n  - two' 'indent nested lists by 4 spaces'
 expect_error 'Some text:\n- one' 'put a blank line before a list'
 expect_error '**Bold text:**\n- one' 'put a blank line before a list'

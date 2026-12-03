@@ -27,6 +27,7 @@ nav ul { list-style: none; padding: 0; }
 nav li { margin: 0.6rem 0; }
 main { flex: 1; min-width: 0; }
 a { color: var(--accent); }
+img { max-width: 100%; }
 h1, h2, h3 { line-height: 1.25; }
 h2 { border-bottom: 1px solid var(--line); margin-top: 2.5rem; }
 
