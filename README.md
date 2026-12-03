@@ -3,12 +3,15 @@
 A hands-on Git and GitLab course for engineers moving from IBM Rational
 Synergy. It runs on a network with no internet access.
 
-The course is under construction. All five modules are ready.
+| If you're | Start with |
+|---|---|
+| Taking the course | [The welcome page](course/index.md) |
+| Teaching it | [INSTRUCTORS.md](INSTRUCTORS.md) |
+| Setting it up on a GitLab server | [IMPLEMENTER.md](IMPLEMENTER.md) |
+| Editing it | The rest of this page |
 
-## Take the course
-
-Start with [the welcome page](course/index.md). You can read the course here in
-GitLab, or on the course website, which adds animations.
+You can read the course here in GitLab, or on the course website, which adds
+animations.
 
 ## Edit a page
 
@@ -48,18 +51,24 @@ python3 build.py
 
 Then open `public/index.html` in a browser.
 
-## Set up the practice project
+## Add or change a lab
 
-Module 3 onward uses a GitLab project called `switchyard`. This command creates it in a
-new folder and tells you how to push it:
+Each lab is a folder in `labs/` with four files:
 
-```bash
-./labs/make-switchyard.sh ~/switchyard
-```
+| File | What it does |
+|---|---|
+| `README.md` | Tells the engineer what to do |
+| `start.sh` | Sets up the problem |
+| `check.sh` | Succeeds when the problem is solved |
+| `solve.sh` | Solves it, for instructors and tests |
+
+Before `start.sh` runs, `labs/lab` creates a practice server and two clones of it: `work`
+for the engineer, and `dana` for a pretend coworker. The tests find new labs by themselves.
 
 ## Run the tests
 
-Labs that need `gprbuild` are skipped if it isn't installed.
+Labs are skipped if the tool they need isn't installed. Some things need a person to check,
+and they're listed in [tests/manual-checks.md](tests/manual-checks.md).
 
 ```bash
 tests/test-build.sh

@@ -33,7 +33,7 @@ h2 { border-bottom: 1px solid var(--line); margin-top: 2.5rem; }
 
 code, pre { background: var(--soft); font-family: monospace; }
 pre { border-left: 4px solid var(--accent); overflow-x: auto; padding: 0.8rem; }
-table { border-collapse: collapse; }
+table { border-collapse: collapse; margin: 1rem 0; }
 th, td { border: 1px solid var(--line); padding: 0.4rem 0.7rem; text-align: left; }
 th { background: var(--soft); }
 
