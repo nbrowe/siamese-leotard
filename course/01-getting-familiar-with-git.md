@@ -50,13 +50,13 @@ nobody else is affected, because nothing leaves your computer until you send it.
 
 ### You don't check files out
 
-This is the habit that takes the longest to change. In Git, you don't ask for permission
-to edit a file, and you don't lock it. You open the file, change it, and save it. Git
-notices the change by itself.
+This is the habit that takes the longest to change. In Synergy, you check a file out before you can
+change it. In Git, there's no such step. You open the file, change it, and save it, and Git notices the
+change by itself.
 
-That also means two people can edit the same file at the same time. Git combines their
-work later, and it asks for help if both people changed the same lines. Module 2 covers
-that.
+As in Synergy, two people can work on the same file at the same time. Synergy calls the results parallel
+versions. Git combines them when you merge, and it asks for help if both people changed the same lines.
+Module 2 covers that.
 
 **Be careful with `git checkout`.** It sounds like Synergy's check-out, but it does
 something very different. Running `git checkout pump.adb` throws away any edits to that file

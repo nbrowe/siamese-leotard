@@ -40,7 +40,7 @@ later.
 | The shared database | A project |
 | The history of an object | The history of a file |
 | A change request | An issue |
-| Checking in a task for others to use | A merge request, which Module 4 covers |
+| Completing a task | A merge request, which Module 4 covers |
 
 These aren't exact matches, but they'll tell you where to look. **If your team uses Jira, your tasks are there instead of
 in GitLab issues.** Ask your team lead if you aren't sure.

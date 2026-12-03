@@ -1,7 +1,7 @@
 # 4. Contributing code in GitLab
 
-In Synergy, checking in your work makes it available to everyone. In GitLab, you ask first. You share your branch, GitLab
-tests it, a coworker reads it, and then it joins `main`.
+In Synergy, you complete a task, and a build manager brings it together with everyone else's. In GitLab, you open a merge
+request. GitLab tests your branch, a coworker reads it, and then it joins `main`.
 
 That can feel slow at first. It's also how you find out about a mistake while it's still yours alone to fix.
 
