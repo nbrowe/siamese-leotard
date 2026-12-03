@@ -1,6 +1,6 @@
 # railcar design
 
-**Status:** awaiting review
+**Status:** approved 2026-12-02
 
 ## Purpose
 
