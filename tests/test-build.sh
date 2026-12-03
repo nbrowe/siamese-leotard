@@ -58,5 +58,7 @@ expect_error '1. Run this:\n\n    ```bash\n    ls\n    ```' \
   "code blocks can't be indented"
 expect_error '- one\n  - two' 'indent nested lists by 4 spaces'
 expect_error 'Some text:\n- one' 'put a blank line before a list'
+expect_error '**Bold text:**\n- one' 'put a blank line before a list'
+expect_error '**Bold text:**\n1. one' 'put a blank line before a list'
 
 [ "$failures" -eq 0 ]

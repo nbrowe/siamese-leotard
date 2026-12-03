@@ -35,7 +35,7 @@ REPO_URL = os.environ.get(
 MISMATCHES = {
     r"^[ \t]+```": "code blocks can't be indented or inside a list",
     r"^ {1,3}([-*]|\d+\.) ": "indent nested lists by 4 spaces",
-    r"^(?![-*#>|\s]|\d+\. ).+\n([-*]|\d+\.) ": "put a blank line before a list",
+    r"^(?![-*] |[#>|\s]|\d+\. ).+\n([-*]|\d+\.) ": "put a blank line before a list",
 }
 
 
