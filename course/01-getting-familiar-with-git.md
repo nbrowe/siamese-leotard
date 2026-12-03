@@ -44,7 +44,7 @@ Your team sees your commits only after you push them.
 | `git commit -m "<message>"` | Saves the staged changes as a commit |
 | `git log --oneline` | Lists commits, newest first |
 | `git push` | Sends your commits to the server |
-| `git pull --no-rebase` | Gets new commits from the server and merges them into yours |
+| `git pull --no-rebase --no-edit` | Gets new commits from the server and merges them into yours |
 
 A typical change looks like this:
 
@@ -84,7 +84,7 @@ haven't tested. If a coworker may have pushed, use the commands above instead.
 | Your team can't see your change | Run `git status`. If it says your branch is ahead, run `git push`. |
 | Your commit is missing a file | Run `git add` on that file, then make another commit. |
 | `git commit` opened an editor you don't know | You left out `-m`. In Vim, press Esc, type `:q!`, and press Enter to cancel. |
-| The server rejected your push | Run `git pull --no-rebase`, run your tests, and push again. Don't use `--force`. |
+| The server rejected your push | Run `git pull --no-rebase --no-edit`, run your tests, and push again. Don't use `--force`. |
 
 ## The lab
 

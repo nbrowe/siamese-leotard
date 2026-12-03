@@ -33,7 +33,7 @@ demo("sharing-a-server", [
     labels: { server: "C", you: "D" },
   },
   {
-    command: "git pull --no-rebase",
+    command: "git pull --no-rebase --no-edit",
     text: "Git gets C and joins it to your work in commit M. Run your tests now.",
     commits: { A: [1, 1], B: [2, 1], C: [3, 1], D: [3, 2], M: [4, 1] },
     lines: "A-B B-C B-D C-M D-M",
