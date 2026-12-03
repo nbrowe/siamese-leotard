@@ -74,6 +74,7 @@ th { background: var(--soft); }
   pre { white-space: pre-wrap; }
   pre, tr, .demo li { break-inside: avoid; }
   .box { min-height: 0; }
+  table { margin: 0.4rem 0; }
 
   /* Firefox ignores "break-after: avoid". Instead, each heading reserves some
      space below it, so it moves to the next page if nothing else would fit. */

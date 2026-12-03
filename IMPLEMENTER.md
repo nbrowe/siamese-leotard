@@ -52,7 +52,7 @@ it waiting for images to build.
 
 - [ ] Commit your changes and push `main` to the `railcar` project.
 - [ ] Select **Build > Pipelines** and wait for `publish-site` to pass.
-- [ ] Select **Settings > General > Visibility**, and make **Pages** available to **Everyone with access**. If people still have to sign in, your server may not
+- [ ] Select **Settings > General** and expand **Visibility, project features, permissions**. Set **Pages** to **Everyone with access**. If people still have to sign in, your server may not
   allow public Pages sites.
 - [ ] Select **Deploy > Pages** to find the website's address. Share it with your instructors.
 
@@ -65,8 +65,8 @@ it waiting for images to build.
   ./labs/make-switchyard.sh ~/switchyard
   ```
 
-- [ ] Protect `main`, so that only Maintainers can push and merge. Turn on **Code owner approval**.
-- [ ] Protect tags that match `v*`, so that only Maintainers can create them.
+- [ ] In **Settings > Repository**, protect `main` so that only Maintainers can push and merge. Turn on **Require approval from code owners**.
+- [ ] On the same page, protect tags that match `v*`, so that only Maintainers can create them.
 - [ ] Check that the pipeline passed on `main` and failed on `broken-pipeline`. The failure is deliberate, and Module 5 needs it.
 
 ## 7. Smoke test

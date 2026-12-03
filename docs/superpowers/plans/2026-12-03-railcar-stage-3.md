@@ -15,7 +15,7 @@
 Everything in the stage 2 plan's Global Constraints still applies. Also:
 
 - Run every command that a page teaches, on Git 2.27 and Git 2.52.
-- Mark anything about AZIMUTH that isn't confirmed as **Confirm**, so one search finds it.
+- Mark anything about the target network that isn't confirmed as **Confirm**, so one search finds it.
 - Labs check for their tool before they start, and say what's missing.
 - Commit after each task.
 

@@ -164,7 +164,7 @@ branch.
 
 `IMPLEMENTER.md` will cover:
 
-1. Moving the repo to AZIMUTH.
+1. Moving the repo to the target network.
 2. Replacing placeholders. Every server name uses `example.com`, so one search
    finds them all.
 3. Preparing two images: RHEL 9 with `python3-markdown` for the site, and one with
