@@ -7,6 +7,6 @@ set -euo pipefail
 # git filter-repo insists on a fresh clone with a remote called origin.
 git clone --no-local --origin origin server.git clean
 cd clean
-git filter-repo --invert-paths --path passwords.txt
+git filter-repo --invert-paths --path recording.wav
 git remote add origin ../server.git
 git push --force origin main
