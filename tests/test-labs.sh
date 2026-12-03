@@ -23,6 +23,7 @@ git config --global tag.gpgSign true
 git config --global init.defaultBranch master
 git config --global clone.defaultRemoteName upstream
 git config --global core.hooksPath "$temp/hooks"
+git config --global core.autocrlf true
 mkdir -p "$temp/template/hooks"
 printf '#!/bin/sh\nexit 1\n' > "$temp/template/hooks/pre-commit"
 chmod +x "$temp/template/hooks/pre-commit"
