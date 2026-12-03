@@ -71,7 +71,7 @@ th { background: var(--soft); }
   body { display: block; font-size: 10.5pt; max-width: none; padding: 0; }
   nav, .controls { display: none; }
   pre { white-space: pre-wrap; }
-  pre, table, .demo li { break-inside: avoid; }
+  pre, tr, .demo li { break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; }
   section + section { break-before: page; }
 }
