@@ -18,11 +18,17 @@ import markdown
 # The pages in menu order. To add a page, add its file name here.
 PAGES = [
     "index.md",
+    "setup.md",
     "01-getting-familiar-with-git.md",
     "02-developing-and-testing-with-git.md",
     "03-navigating-gitlab.md",
     "04-contributing-code-in-gitlab.md",
     "05-understanding-automations.md",
+    "recovery.md",
+    "synergy-to-git.md",
+    "advanced-git.md",
+    "team-conventions.md",
+    "command-card.md",
 ]
 
 ROOT = Path(__file__).resolve().parent
