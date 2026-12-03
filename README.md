@@ -3,7 +3,7 @@
 A hands-on Git and GitLab course for engineers moving from IBM Rational
 Synergy. It runs on a network with no internet access.
 
-The course is under construction. Module 1 is ready.
+The course is under construction. All five modules are ready.
 
 ## Take the course
 
@@ -48,7 +48,18 @@ python3 build.py
 
 Then open `public/index.html` in a browser.
 
+## Set up the practice project
+
+Module 3 onward uses a GitLab project called `switchyard`. This command creates it in a
+new folder and tells you how to push it:
+
+```bash
+./labs/make-switchyard.sh ~/switchyard
+```
+
 ## Run the tests
+
+Labs that need `gprbuild` are skipped if it isn't installed.
 
 ```bash
 tests/test-build.sh
