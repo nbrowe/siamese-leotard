@@ -65,6 +65,10 @@ commands, the same steps in VS Code, common mistakes, the lab, and a summary of
 what was learned. The summary ties the lab back to the goals at the top of the
 page. `git gui` gets one short mention on the setup page.
 
+Modules read like a patient coworker walking a fairly new engineer through the move
+from Synergy. Each explains why a step matters, and follows a small example file through
+real changes and real Git output.
+
 `course/writing-in-gitlab.md` is read in GitLab only. It shows alerts, task
 lists, and Mermaid diagrams, and the site links to it.
 
@@ -182,7 +186,8 @@ quick actions running from a comment template. The 18.11 docs don't mention it.
 | Where | What runs |
 |---|---|
 | CentOS 7 container, Git 2.27 | All labs except the two that need `gprbuild` |
-| AlmaLinux 9 container | All labs, plus the `switchyard` build, with the open-source `gprbuild` |
+| AlmaLinux 9 container | All labs except the two that need `gprbuild` |
+| Debian container | All labs, plus the `switchyard` build, with the open-source `gprbuild` |
 | Windows 11 VM | All labs, once the VM exists |
 | Firefox | Every page, on screen and in print layout |
 | By hand, by the user | `git gui` and VS Code checklists |
