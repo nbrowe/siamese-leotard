@@ -70,7 +70,7 @@ function drawGraph({ commits, lines, labels }, commitsBefore = commits) {
   const size = { width, height, viewBox: `0 0 ${width} ${height}` };
   const svg = addShape(holder, "svg", { ...size, "aria-hidden": "true" });
 
-  for (const line of lines.split(" ")) {
+  for (const line of lines.split(" ").filter(Boolean)) {
     const [from, to] = line.split("-").map((name) => places[name]);
     addShape(svg, "path", { d: `M${from} L${to}` });
   }

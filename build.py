@@ -19,6 +19,7 @@ import markdown
 PAGES = [
     "index.md",
     "01-getting-familiar-with-git.md",
+    "02-developing-and-testing-with-git.md",
 ]
 
 ROOT = Path(__file__).resolve().parent

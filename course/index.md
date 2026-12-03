@@ -9,6 +9,7 @@ run in practice folders on your computer, so you can't break real work.
 ## Modules
 
 1. [Getting familiar with Git](01-getting-familiar-with-git.md)
+2. [Developing and testing with Git](02-developing-and-testing-with-git.md)
 
 ## Get the labs
 
