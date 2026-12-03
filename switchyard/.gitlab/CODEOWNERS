@@ -1,0 +1,4 @@
+# These people are asked to approve changes to the files listed.
+# Replace example-owner with a real GitLab username.
+/src/ @example-owner
+/crew/ @example-owner
