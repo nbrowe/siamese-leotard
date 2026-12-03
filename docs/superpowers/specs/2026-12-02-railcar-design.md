@@ -61,8 +61,9 @@ Jira, Confluence, and merge request templates are out of scope.
 | Command card | Everyday commands, on one printed sheet | None |
 
 Each module page follows the same order: what you'll learn, the idea, the
-commands, the same steps in VS Code, common mistakes, and the lab. `git gui` gets
-one short mention on the setup page.
+commands, the same steps in VS Code, common mistakes, the lab, and a summary of
+what was learned. The summary ties the lab back to the goals at the top of the
+page. `git gui` gets one short mention on the setup page.
 
 `course/writing-in-gitlab.md` is read in GitLab only. It shows alerts, task
 lists, and Mermaid diagrams, and the site links to it.
