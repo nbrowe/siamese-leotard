@@ -14,6 +14,24 @@ until your team can get it. Then you'll do it yourself in the lab.
 - How to save a change as a commit
 - How to share your commits with your team
 
+## New terms
+
+You'll see these words throughout the course. You don't need to memorize them now, but you can
+come back here whenever one is unclear.
+
+| Term | What it means |
+|---|---|
+| Repository, or repo | A project and its full history |
+| Clone | Your own copy of a repository, or the act of making one |
+| Commit | A saved set of changes, with a message that explains them |
+| Stage | To choose a change for your next commit |
+| Index | Where Git keeps your staged changes until you commit them. It's also called the staging area. |
+| Branch | A named line of commits. Most projects call their shared branch `main`. |
+| Push | To send your commits to the server |
+| Pull | To get new commits from the server and combine them with yours |
+| Merge | To combine two lines of work into one |
+| `origin` | Git's name for the server you cloned from |
+
 ## The idea
 
 ### You have your own copy of everything
@@ -50,13 +68,9 @@ moves forward:
 | Place | What it holds | How a change gets there |
 |---|---|---|
 | Your files | The files you edit | You save the file in your editor |
-| Staged | Changes you've chosen for your next commit | `git add` |
+| Index (staged) | Changes you've chosen for your next commit | `git add` |
 | Your repo | Commits saved on your computer | `git commit` |
 | Server | Commits your team can get | `git push` |
-
-A **commit** is a saved set of changes, with a message that explains them. Your **repo**,
-short for repository, is the project's history on your computer. A **branch** is a named
-line of commits, and most projects call their shared branch `main`.
 
 Select **Next** to watch one change move through all four places:
 
@@ -145,8 +159,9 @@ tests.
 
 #### 3. Choose what goes in the commit
 
-Run `git add pump.adb`. This **stages** the file, which means you want its changes in your
-next commit.
+Run `git add pump.adb`. This **stages** your change by copying it into the **index**, which is
+where Git gathers everything for your next commit. People say "staged" and "in the index" to
+mean the same thing.
 
 Staging can seem like an extra step, but it lets you commit only part of your work. If you'd
 also changed a second file and weren't finished with it, you could leave it out.
@@ -220,7 +235,7 @@ your coworker's, but nobody has tried them together until now. If the tests pass
 | `git clone <address>` | Copies a project from the server to your computer |
 | `git status` | Shows what you've changed and what's staged |
 | `git diff` | Shows changes you haven't staged, line by line |
-| `git add <file>` | Stages a file for your next commit |
+| `git add <file>` | Stages a file by copying its changes into the index |
 | `git commit -m "<message>"` | Saves the staged changes as a commit |
 | `git log --oneline` | Lists commits, newest first |
 | `git push` | Sends your commits to the server |

@@ -8,25 +8,25 @@
 demo("edit-commit-push", [
   {
     text: "You and the server both start with commit A.",
-    boxes: { "Your files": [], "Staged": [], "Your repo": ["A"], "Server": ["A"] },
+    boxes: { "Your files": [], "Index (staged)": [], "Your repo": ["A"], "Server": ["A"] },
   },
   {
     text: "You edit pump.adb. Git notices, but hasn't saved anything yet.",
-    boxes: { "Your files": ["pump.adb (edited)"], "Staged": [], "Your repo": ["A"], "Server": ["A"] },
+    boxes: { "Your files": ["pump.adb (edited)"], "Index (staged)": [], "Your repo": ["A"], "Server": ["A"] },
   },
   {
     command: "git add pump.adb",
-    text: "You choose the change for your next commit.",
-    boxes: { "Your files": [], "Staged": ["pump.adb"], "Your repo": ["A"], "Server": ["A"] },
+    text: "You stage the change, which puts it in the index for your next commit.",
+    boxes: { "Your files": [], "Index (staged)": ["pump.adb"], "Your repo": ["A"], "Server": ["A"] },
   },
   {
     command: 'git commit -m "Limit pump speed"',
     text: "The change is saved as commit B, but only on your computer.",
-    boxes: { "Your files": [], "Staged": [], "Your repo": ["A", "B"], "Server": ["A"] },
+    boxes: { "Your files": [], "Index (staged)": [], "Your repo": ["A", "B"], "Server": ["A"] },
   },
   {
     command: "git push",
     text: "The server has commit B too, so your team can get it.",
-    boxes: { "Your files": [], "Staged": [], "Your repo": ["A", "B"], "Server": ["A", "B"] },
+    boxes: { "Your files": [], "Index (staged)": [], "Your repo": ["A", "B"], "Server": ["A", "B"] },
   },
 ]);

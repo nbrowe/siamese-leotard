@@ -60,7 +60,7 @@ Jira, Confluence, and merge request templates are out of scope.
 | Team conventions | Template to fill in | None |
 | Command card | Everyday commands, on one printed sheet | None |
 
-Each module page follows the same order: what you'll learn, the idea, the
+Each module page follows the same order: what you'll learn, new terms, the idea, the
 commands, the same steps in VS Code, common mistakes, the lab, and a summary of
 what was learned. The summary ties the lab back to the goals at the top of the
 page. `git gui` gets one short mention on the setup page.

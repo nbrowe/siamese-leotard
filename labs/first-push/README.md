@@ -37,7 +37,8 @@ Dana Example
 
 ## Commit it
 
-1. Run `git add crew.txt` to choose the file for your next commit.
+1. Run `git add crew.txt` to stage your change. This puts it in Git's index, ready for your
+   next commit.
 2. Run `git commit -m "Add my name to the crew list"` to save it.
 3. Run `git status` again. It says your branch is ahead of `origin/main` by 1 commit. Your
    change is saved on your computer, but the server doesn't have it yet.
