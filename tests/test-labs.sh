@@ -36,6 +36,11 @@ solve() {
   (cd "$HOME/railcar-labs/$1" && bash "$labs/$1/solve.sh")
 }
 
+# Messages should show a command that works from the current folder.
+(cd "$labs" && ./lab check first-push) > "$temp/path-log" 2>&1 || true
+expect pass "messages use the path you ran" \
+  grep -qF ": ./lab start first-push" "$temp/path-log"
+
 for script in "$labs"/*/start.sh; do
   name=$(basename "$(dirname "$script")")
   expect pass "$name: starts" "$labs/lab" start "$name"

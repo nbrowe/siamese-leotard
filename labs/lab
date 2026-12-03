@@ -24,7 +24,7 @@ run_script() {
 # Create a practice server and a clone of it, then run the lab's start.sh.
 start_lab() {
   [ ! -e "$lab_dir" ] ||
-    fail "You already started this lab. To start over: ./labs/lab reset $name"
+    fail "You already started this lab. To start over: $0 reset $name"
   mkdir -p "$lab_dir"
   touch "$lab_dir/.railcar-lab"
   git init -q --bare "$lab_dir/server.git"
@@ -56,7 +56,7 @@ oldest=$(printf '2.27\n%s\n' "$git_version" | sort -V | head -n 1)
   fail "Labs need Git 2.27 or later, but this is Git $git_version."
 
 if [[ ! $name =~ ^[a-z-]+$ || ! -e $labs/$name/start.sh ]]; then
-  echo "Usage: ./labs/lab start|check|reset <name>" >&2
+  echo "Usage: $0 start|check|reset <name>" >&2
   echo "Labs:" >&2
   for script in "$labs"/*/start.sh; do
     echo "  $(basename "$(dirname "$script")")" >&2
@@ -67,12 +67,12 @@ fi
 case $action in
   start) start_lab ;;
   check)
-    [ -e "$lab_dir" ] || fail "Start the lab first: ./labs/lab start $name"
+    [ -e "$lab_dir" ] || fail "Start the lab first: $0 start $name"
     run_script check
     ;;
   reset)
     delete_lab
     start_lab
     ;;
-  *) fail "Usage: ./labs/lab start|check|reset <name>" ;;
+  *) fail "Usage: $0 start|check|reset <name>" ;;
 esac
