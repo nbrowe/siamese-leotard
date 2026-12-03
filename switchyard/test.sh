@@ -6,5 +6,8 @@
 set -euo pipefail
 
 cd "$(dirname "$0")"
-gprbuild -q -p -P switchyard.gpr
+
+# The -f rebuilds everything. Without it, gprbuild can miss a change made within
+# the same second, which would give git bisect the wrong answer.
+gprbuild -q -f -p -P switchyard.gpr
 ./obj/test_braking

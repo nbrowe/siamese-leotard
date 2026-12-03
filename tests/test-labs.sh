@@ -48,6 +48,15 @@ solve() {
   (cd "$HOME/railcar-labs/$1" && bash "$labs/$1/solve.sh")
 }
 
+# Succeed if the tool that a lab needs is installed.
+has_tool() {
+  case $(grep -o "This lab needs [a-z-]*" "$1") in
+    *gprbuild) command -v gprbuild ;;
+    *git-lfs) git lfs version ;;
+    *git-filter-repo) git filter-repo --version ;;
+  esac > /dev/null 2>&1
+}
+
 # Try a common wrong answer, and expect the check to explain the problem.
 expect_rejected() {
   local name=$1 label=$2 message=$3 commands=$4
@@ -65,8 +74,8 @@ expect pass "messages use the path you ran" \
 
 for script in "$labs"/*/start.sh; do
   name=$(basename "$(dirname "$script")")
-  if grep -q gprbuild "$script" && ! command -v gprbuild > /dev/null; then
-    expect fail "$name: doesn't start without gprbuild" "$labs/lab" start "$name"
+  if ! has_tool "$script"; then
+    expect fail "$name: doesn't start without its tool" "$labs/lab" start "$name"
     expect pass "$name: leaves nothing behind" test ! -e "$HOME/railcar-labs/$name"
     continue
   fi
@@ -94,21 +103,14 @@ if command -v gprbuild > /dev/null; then
   done
 
   yard=$temp/switchyard
-
-  # gprbuild can miss changes made within a second, so build from scratch.
-  test_yard() {
-    rm -rf "$yard/obj"
-    "$yard/test.sh"
-  }
-
   expect pass "switchyard: is created" "$labs/make-switchyard.sh" "$yard"
-  expect pass "switchyard: main passes its tests" test_yard
+  expect pass "switchyard: main passes its tests" "$yard/test.sh"
   git -C "$yard" switch -q broken-pipeline
-  expect fail "switchyard: the broken branch doesn't compile" test_yard
+  expect fail "switchyard: the broken branch doesn't compile" "$yard/test.sh"
   sed -i 's/return Speed \* 3/&;/' "$yard/src/braking.adb"
-  expect fail "switchyard: then a test fails" test_yard
+  expect fail "switchyard: then a test fails" "$yard/test.sh"
   sed -i 's/return Speed \* 3/return Speed * 2/' "$yard/src/braking.adb"
-  expect pass "switchyard: then it's fixed" test_yard
+  expect pass "switchyard: then it's fixed" "$yard/test.sh"
 fi
 
 # An editor's backup file shouldn't hide the real problem, a missing push.
