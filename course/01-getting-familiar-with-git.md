@@ -30,9 +30,11 @@ come back here whenever one is unclear.
 | Push | To send your commits to the server |
 | Pull | To get new commits from the server and combine them with yours |
 | Merge | To combine two lines of work into one |
-| `origin` | Git's name for the server you cloned from |
+| `origin` | Git's default name for the server you cloned from |
 
-## The idea
+## Git concepts
+
+Compared to Synergy, Git works on the following principles:
 
 ### You have your own copy of everything
 
@@ -239,7 +241,7 @@ your coworker's, but nobody has tried them together until now. If the tests pass
 | `git commit -m "<message>"` | Saves the staged changes as a commit |
 | `git log --oneline` | Lists commits, newest first |
 | `git push` | Sends your commits to the server |
-| `git pull --no-rebase --no-edit` | Gets new commits from the server and merges them into yours |
+| `git pull` | Gets new commits from the server and merges them into yours |
 
 ## The same steps in VS Code
 
@@ -274,7 +276,7 @@ Now it's your turn. In [the first-push lab](../labs/first-push/README.md), you'l
 file, look at the difference, commit it, and push it to a practice server. The server is only
 a folder on your computer, so there's nothing you can break.
 
-## Summary
+## Recap
 
 You followed one change from your editor to your team, then made one yourself:
 
