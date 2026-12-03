@@ -73,6 +73,16 @@ th { background: var(--soft); }
   nav, .controls { display: none; }
   pre { white-space: pre-wrap; }
   pre, tr, .demo li { break-inside: avoid; }
-  h1, h2, h3 { break-after: avoid; }
+  .box { min-height: 0; }
+
+  /* Firefox ignores "break-after: avoid". Instead, each heading reserves some
+     space below it, so it moves to the next page if nothing else would fit. */
+  h1, h2, h3, h4 { break-after: avoid; break-inside: avoid; }
+  h2::after, h3::after, h4::after {
+    content: "";
+    display: block;
+    height: 7rem;
+    margin-bottom: -7rem;
+  }
   section + section { break-before: page; }
 }

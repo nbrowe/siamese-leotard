@@ -57,14 +57,17 @@ function drawBoxes(boxes, boxesBefore = boxes) {
   return row;
 }
 
-/** Draw commits as circles, joined by lines, with branch names above. */
+/** Draw commits as circles, joined by lines, with branch names beside them. */
 function drawGraph({ commits, lines, labels }, commitsBefore = commits) {
   const places = {};
   for (const [name, [column, row]] of Object.entries(commits)) {
     places[name] = [(column - 0.5) * COLUMN_WIDTH, row * ROW_HEIGHT - 25];
   }
   const width = Math.max(...Object.values(places).map(([x]) => x)) + 60;
-  const height = Math.max(...Object.values(places).map(([, y]) => y)) + 25;
+  const hasSecondRow = Object.values(commits).some(([, row]) => row > 1);
+  const height =
+    Math.max(...Object.values(places).map(([, y]) => y)) +
+    (hasSecondRow ? 55 : 25);
 
   const holder = make("div");
   const size = { width, height, viewBox: `0 0 ${width} ${height}` };
@@ -82,9 +85,11 @@ function drawGraph({ commits, lines, labels }, commitsBefore = commits) {
   const labelCount = {};
   for (const [label, name] of Object.entries(labels)) {
     const [x, y] = places[name];
-    const above = labelCount[name] || 0;
-    addShape(svg, "text", { x, y: y - 26 - above * 17 }, label);
-    labelCount[name] = above + 1;
+    const count = labelCount[name] || 0;
+    const isTopRow = commits[name][1] === 1;
+    const offset = isTopRow ? -26 - count * 17 : 36 + count * 17;
+    addShape(svg, "text", { x, y: y + offset }, label);
+    labelCount[name] = count + 1;
   }
   return holder;
 }
