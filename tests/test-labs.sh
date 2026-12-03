@@ -19,6 +19,7 @@ for hook in commit-msg pre-receive; do
   chmod +x "$temp/hooks/$hook"
 done
 git config --global commit.gpgSign true
+git config --global tag.gpgSign true
 git config --global init.defaultBranch master
 git config --global clone.defaultRemoteName upstream
 git config --global core.hooksPath "$temp/hooks"
@@ -43,6 +44,16 @@ solve() {
   (cd "$HOME/railcar-labs/$1" && bash "$labs/$1/solve.sh")
 }
 
+# Try a common wrong answer, and expect the check to explain the problem.
+expect_rejected() {
+  local name=$1 label=$2 message=$3 commands=$4
+  "$labs/lab" reset "$name" > /dev/null 2>&1 || true
+  (cd "$HOME/railcar-labs/$name/work" && bash -c "$commands") \
+    > /dev/null 2>&1 || true
+  "$labs/lab" check "$name" > "$temp/wrong-log" 2>&1 || true
+  expect pass "$name: rejects $label" grep -q "$message" "$temp/wrong-log"
+}
+
 # Messages should show a command that works from the current folder.
 (cd "$labs" && ./lab check first-push) > "$temp/path-log" 2>&1 || true
 expect pass "messages use the path you ran" \
@@ -50,6 +61,11 @@ expect pass "messages use the path you ran" \
 
 for script in "$labs"/*/start.sh; do
   name=$(basename "$(dirname "$script")")
+  if grep -q gprbuild "$script" && ! command -v gprbuild > /dev/null; then
+    expect fail "$name: doesn't start without gprbuild" "$labs/lab" start "$name"
+    expect pass "$name: leaves nothing behind" test ! -e "$HOME/railcar-labs/$name"
+    continue
+  fi
   expect pass "$name: starts" "$labs/lab" start "$name"
   expect fail "$name: check fails before solving" "$labs/lab" check "$name"
   expect pass "$name: answer runs" solve "$name"
@@ -57,6 +73,39 @@ for script in "$labs"/*/start.sh; do
   expect pass "$name: resets" "$labs/lab" reset "$name"
   expect fail "$name: check fails after reset" "$labs/lab" check "$name"
 done
+
+expect_rejected tag-clash "replacing the server's tag" \
+  "server's v1.0 tag changed" "git push --force origin v1.0"
+expect_rejected rejected-push "a forced push" "Dana's commit is gone" \
+  "git push --force origin HEAD:faster-brakes"
+
+if command -v gprbuild > /dev/null; then
+  expect_rejected upstream-conflict "a forced push" "Dana's commit is gone" \
+    "git push --force"
+  for side in ours theirs; do
+    expect_rejected upstream-conflict "keeping only one side ($side)" \
+      "fails its tests" "git pull --no-rebase --no-edit
+        git checkout --$side src/braking.adb
+        git commit -a --no-edit && git push"
+  done
+
+  yard=$temp/switchyard
+
+  # gprbuild can miss changes made within a second, so build from scratch.
+  test_yard() {
+    rm -rf "$yard/obj"
+    "$yard/test.sh"
+  }
+
+  expect pass "switchyard: is created" "$labs/make-switchyard.sh" "$yard"
+  expect pass "switchyard: main passes its tests" test_yard
+  git -C "$yard" switch -q broken-pipeline
+  expect fail "switchyard: the broken branch doesn't compile" test_yard
+  sed -i 's/return Speed \* 3/&;/' "$yard/src/braking.adb"
+  expect fail "switchyard: then a test fails" test_yard
+  sed -i 's/return Speed \* 3/return Speed * 2/' "$yard/src/braking.adb"
+  expect pass "switchyard: then it's fixed" test_yard
+fi
 
 # An editor's backup file shouldn't hide the real problem, a missing push.
 work=$HOME/railcar-labs/first-push/work

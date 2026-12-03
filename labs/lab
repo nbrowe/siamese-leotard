@@ -21,7 +21,22 @@ run_script() {
   (cd "$lab_dir" && bash "$labs/$name/$1.sh")
 }
 
-# Create a practice server and a clone of it, then run the lab's start.sh.
+# Give one person their own clone of the practice server. These settings apply
+# only there, and override personal settings that could get in the way.
+add_person() {
+  local folder=$lab_dir/$1
+  git init -q "$folder"
+  git -C "$folder" symbolic-ref HEAD refs/heads/main
+  git -C "$folder" remote add origin "$lab_dir/server.git"
+  git -C "$folder" config user.name "$2"
+  git -C "$folder" config user.email "$3"
+  git -C "$folder" config core.hooksPath .git/hooks
+  git -C "$folder" config commit.gpgSign false
+  git -C "$folder" config tag.gpgSign false
+}
+
+# Create a practice server, the engineer's clone, and a clone for a coworker
+# named Dana. Then run the lab's start.sh.
 start_lab() {
   [ ! -e "$lab_dir" ] ||
     fail "You already started this lab. To start over: $0 reset $name"
@@ -29,19 +44,14 @@ start_lab() {
   touch "$lab_dir/.railcar-lab"
   git init -q --bare "$lab_dir/server.git"
   git -C "$lab_dir/server.git" symbolic-ref HEAD refs/heads/main
-  git init -q "$lab_dir/work"
-  git -C "$lab_dir/work" symbolic-ref HEAD refs/heads/main
-  git -C "$lab_dir/work" remote add origin "$lab_dir/server.git"
-
-  # These settings apply only to the practice repos. They override personal
-  # settings that could get in the way.
   git -C "$lab_dir/server.git" config core.hooksPath hooks
-  git -C "$lab_dir/work" config core.hooksPath .git/hooks
-  git -C "$lab_dir/work" config user.name "Railcar Student"
-  git -C "$lab_dir/work" config user.email "student@example.com"
-  git -C "$lab_dir/work" config commit.gpgSign false
+  add_person work "Railcar Student" "student@example.com"
+  add_person dana "Dana Example" "dana@example.com"
 
-  run_script start
+  if ! run_script start; then
+    delete_lab
+    exit 1
+  fi
   echo "The lab is ready. Next:"
   echo "  cd ~/railcar-labs/$name/work"
 }

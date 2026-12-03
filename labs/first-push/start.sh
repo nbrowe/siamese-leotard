@@ -4,9 +4,12 @@
 # Limitations: none.
 set -euo pipefail
 
-cd work
+cd dana
 echo "Dana Example" > crew.txt
-git add crew.txt
-git -c user.name="Dana Example" -c user.email="dana@example.com" \
-  commit -q -m "Start the crew list"
+git add .
+git commit -q -m "Start the crew list"
 git push -q -u origin main
+
+cd ../work
+git fetch -q
+git checkout -q main
