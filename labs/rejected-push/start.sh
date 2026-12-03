@@ -27,6 +27,7 @@ git commit -q -a -m "Turn on the horn"
 git push -q -u origin faster-brakes
 
 # Git runs this on the server for each branch or tag in a push.
+mkdir -p ../server.git/hooks
 cat > ../server.git/hooks/update << 'HOOK'
 #!/bin/sh
 case $1 in

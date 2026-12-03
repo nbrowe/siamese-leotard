@@ -25,7 +25,7 @@ run_script() {
 # only there, and override personal settings that could get in the way.
 add_person() {
   local folder=$lab_dir/$1
-  git init -q "$folder"
+  git init -q --template= "$folder"
   git -C "$folder" symbolic-ref HEAD refs/heads/main
   git -C "$folder" remote add origin "$lab_dir/server.git"
   git -C "$folder" config user.name "$2"
@@ -42,7 +42,7 @@ start_lab() {
     fail "You already started this lab. To start over: $0 reset $name"
   mkdir -p "$lab_dir"
   touch "$lab_dir/.railcar-lab"
-  git init -q --bare "$lab_dir/server.git"
+  git init -q --template= --bare "$lab_dir/server.git"
   git -C "$lab_dir/server.git" symbolic-ref HEAD refs/heads/main
   git -C "$lab_dir/server.git" config core.hooksPath hooks
   add_person work "Railcar Student" "student@example.com"

@@ -23,6 +23,10 @@ git config --global tag.gpgSign true
 git config --global init.defaultBranch master
 git config --global clone.defaultRemoteName upstream
 git config --global core.hooksPath "$temp/hooks"
+mkdir -p "$temp/template/hooks"
+printf '#!/bin/sh\nexit 1\n' > "$temp/template/hooks/pre-commit"
+chmod +x "$temp/template/hooks/pre-commit"
+git config --global init.templateDir "$temp/template"
 cp "$HOME/.gitconfig" "$temp/gitconfig-before"
 
 # Run a command and report whether it passed or failed as expected.

@@ -12,7 +12,7 @@ if [ -e "$target" ]; then
   exit 1
 fi
 
-git init -q "$target"
+git init -q --template= "$target"
 cd "$target"
 git symbolic-ref HEAD refs/heads/main
 
@@ -34,7 +34,10 @@ cp -r "$source_dir/." .
 rm -rf obj
 commit "Add stopping distance program" README.md .gitattributes .gitignore \
   switchyard.gpr src
-commit "Add tests" tests test.sh
+
+# Windows doesn't record that a file can be run, so say so here.
+git add --chmod=+x test.sh
+commit "Add tests" tests
 commit "Build and test every push" .gitlab-ci.yml
 commit "Add crew list and code owners" crew .gitlab
 git tag v1.0
