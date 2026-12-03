@@ -13,8 +13,15 @@ failures=0
 # Windows home folders often have spaces, and people have their own settings.
 export HOME="$temp/home folder"
 mkdir "$HOME"
-printf '[commit]\n\tgpgSign = true\n[init]\n\tdefaultBranch = master\n' \
-  > "$HOME/.gitconfig"
+mkdir "$temp/hooks"
+for hook in commit-msg pre-receive; do
+  printf '#!/bin/sh\nexit 1\n' > "$temp/hooks/$hook"
+  chmod +x "$temp/hooks/$hook"
+done
+git config --global commit.gpgSign true
+git config --global init.defaultBranch master
+git config --global clone.defaultRemoteName upstream
+git config --global core.hooksPath "$temp/hooks"
 cp "$HOME/.gitconfig" "$temp/gitconfig-before"
 
 # Run a command and report whether it passed or failed as expected.
@@ -50,6 +57,15 @@ for script in "$labs"/*/start.sh; do
   expect pass "$name: resets" "$labs/lab" reset "$name"
   expect fail "$name: check fails after reset" "$labs/lab" check "$name"
 done
+
+# An editor's backup file shouldn't hide the real problem, a missing push.
+work=$HOME/railcar-labs/first-push/work
+echo "Your Name" >> "$work/crew.txt"
+git -C "$work" commit -qam "Add my name"
+touch "$work/crew.txt~"
+"$labs/lab" check first-push > "$temp/hint-log" 2>&1 || true
+expect pass "first-push: gives the right hint with a backup file" \
+  grep -q "server doesn't have a new commit" "$temp/hint-log"
 
 expect pass "scripts keep Unix line endings on Windows" \
   grep -q "eol=lf" "$labs/../.gitattributes"

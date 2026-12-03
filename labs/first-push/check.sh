@@ -8,7 +8,7 @@ set -euo pipefail
 commits=$(git -C server.git rev-list --count main -- crew.txt)
 if [ "$commits" -gt 1 ]; then
   echo "Passed! Your commit is on the server."
-elif [ -n "$(git -C work status --porcelain)" ]; then
+elif [ -n "$(git -C work status --porcelain --untracked-files=no)" ]; then
   echo "Not yet. You have changes that aren't committed. Run git status."
   exit 1
 else

@@ -29,10 +29,14 @@ start_lab() {
   touch "$lab_dir/.railcar-lab"
   git init -q --bare "$lab_dir/server.git"
   git -C "$lab_dir/server.git" symbolic-ref HEAD refs/heads/main
-  git clone -q "$lab_dir/server.git" "$lab_dir/work" 2> /dev/null
+  git init -q "$lab_dir/work"
   git -C "$lab_dir/work" symbolic-ref HEAD refs/heads/main
+  git -C "$lab_dir/work" remote add origin "$lab_dir/server.git"
 
-  # These settings apply only to the practice clone.
+  # These settings apply only to the practice repos. They override personal
+  # settings that could get in the way.
+  git -C "$lab_dir/server.git" config core.hooksPath hooks
+  git -C "$lab_dir/work" config core.hooksPath .git/hooks
   git -C "$lab_dir/work" config user.name "Railcar Student"
   git -C "$lab_dir/work" config user.email "student@example.com"
   git -C "$lab_dir/work" config commit.gpgSign false
