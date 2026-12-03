@@ -222,7 +222,8 @@ git pull --no-rebase --no-edit
 ```
 
 The two options tell Git to join both sets of work with a merge, and to use its standard
-message for the merge instead of opening an editor.
+message for the merge instead of opening an editor. When only your coworker has new commits,
+plain `git pull` is enough.
 
 Next, **build the project and run its tests again**. Your change worked by itself, and so did
 your coworker's, but nobody has tried them together until now. If the tests pass, run
