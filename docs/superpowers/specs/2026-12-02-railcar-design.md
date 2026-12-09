@@ -62,7 +62,7 @@ Jira, Confluence, and merge request templates are out of scope.
 
 Each module page follows the same order: what you'll learn, new terms, concepts, the
 commands, the same steps in VS Code, common mistakes, the lab, a short
-multiple-choice quiz with its answers below it, and a recap of what was learned. The recap ties the lab back to the goals at the top of the
+multiple-choice quiz with its answers folded away below it, and a recap of what was learned. The recap ties the lab back to the goals at the top of the
 page. `git gui` gets one short mention on the setup page.
 
 Modules read like a patient coworker walking a fairly new engineer through the move
@@ -126,10 +126,10 @@ Each lab lives in `labs/<name>/` with its instructions and three short scripts:
 answer, and the tests use it too.
 
 `first-push` walks through every command. After that, a lab whose commands are
-already in a module gives the goal and lets the engineer work it out. Hints, then
-the full steps, are folded away in `<details>` blocks, and a short section after
-the check explains why it mattered. Labs that teach a new tool once, or that
-rewrite history, stay as walkthroughs.
+already on a course page gives the goal and lets the engineer work it out. Hints,
+then the full steps, are folded away in `<details>` blocks, and a short section
+after the check explains why it mattered. Labs for tools that the course
+introduces only in the lab, and labs that rewrite history, stay as walkthroughs.
 
 Labs run in `~/railcar-labs/<name>`, with a local bare repo acting as the server
 and scripted commits from a "coworker". Reset deletes only folders that the lab

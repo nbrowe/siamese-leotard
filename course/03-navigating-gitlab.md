@@ -173,7 +173,7 @@ Choose an answer for each question, then select **Show the answers** to check.
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** Git runs on your computer. GitLab is only needed when you share your work.
+1. **C.** Git runs on your computer. You need GitLab only to share your work or get your team's.
 2. **A.** Blame shows who changed each line last, and the commit message says why.
 3. **B.** Compare revisions shows every difference between the two versions on one page.
 

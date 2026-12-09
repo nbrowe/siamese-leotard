@@ -53,6 +53,12 @@ expect_text 01-getting-familiar-with-git.html \
 expect_text everything.html 'data-demo="edit-commit-push"' "everything page"
 expect_text 01-getting-familiar-with-git.html \
   '<summary>Show the answers</summary>' "quiz answers are folded away"
+if grep -q '<p><summary>' "$work/copy/public/01-getting-familiar-with-git.html"; then
+  echo "FAIL: <summary> is inside a paragraph"
+  failures=$((failures + 1))
+else
+  echo "pass: <summary> isn't inside a paragraph"
+fi
 
 fresh_copy
 printf '\n<details>\n<summary>More</summary>\n\n1. **Bold** answer\n\n</details>\n' \

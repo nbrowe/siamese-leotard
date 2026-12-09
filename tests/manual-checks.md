@@ -22,7 +22,8 @@ If Python and its `markdown` package are installed, also run `tests/test-build.s
 
 ## Quiz answers
 
-Run `python3 build.py`, then open `public/01-getting-familiar-with-git.html` in Firefox and in GitLab.
+Run `python3 build.py`, then open `public/01-getting-familiar-with-git.html` in Firefox. In GitLab, open
+`course/01-getting-familiar-with-git.md`.
 
 | # | Do this | Expected result | Firefox | GitLab |
 |---|---|---|---|---|

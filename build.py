@@ -100,6 +100,8 @@ def render(page):
         text,
         extensions=["fenced_code", "tables", "toc", "sane_lists", "md_in_html"],
     )
+    # Older versions of Python-Markdown wrap <summary> in a paragraph.
+    html = re.sub(r"<p>(<summary>.*?</summary>)</p>", r"\1", html)
     html = re.sub(
         r'href="([^"]+)"',
         lambda match: f'href="{fix_link(page, match[1])}"',

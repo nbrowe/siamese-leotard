@@ -22,7 +22,7 @@ Present from the website. Explain an idea, step through its animation, then run 
 | Day | Teach | Hands-on | Make sure everyone leaves able to |
 |---|---|---|---|
 | 1 | [Setup](course/setup.md) and [Module 1](course/01-getting-familiar-with-git.md) | Setup, `first-push` | Commit a change and push it |
-| 2 | [Module 2](course/02-developing-and-testing-with-git.md) | `upstream-conflict`, `tag-clash`, `lost-work` | Resolve a conflict and test before committing it |
+| 2 | [Module 2](course/02-developing-and-testing-with-git.md) | `upstream-conflict`, `tag-clash`, `lost-work` | Work on a branch, resolve a conflict, and test before committing it |
 | 3 | [Module 3](course/03-navigating-gitlab.md) | The tour of `switchyard` | Find out who changed a line, and why |
 | 4 | [Module 4](course/04-contributing-code-in-gitlab.md) | `rejected-push`, a merge request to `switchyard` | Get a merge request merged |
 | 5 | [Module 5](course/05-understanding-automations.md) and [I broke it](course/recovery.md) | Fix the broken pipeline | Read a job log and fix the cause |
