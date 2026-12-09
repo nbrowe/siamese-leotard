@@ -269,8 +269,8 @@ they can't write the third version for you. In the example above, every one of t
 
 This module has three labs. Each one sets up a small disaster on your computer for you to fix:
 
-1. In [upstream conflict](../labs/upstream-conflict/README.md), you and Dana change the same calculation. You'll see an
-   answer that compiles and is still wrong.
+1. In [upstream conflict](../labs/upstream-conflict/README.md), you and Dana change the same calculation. You'll follow
+   one branch from start to finish, and see an answer that compiles and is still wrong.
 2. In [tag clash](../labs/tag-clash/README.md), you and Dana use the same tag for different versions.
 3. In [lost work](../labs/lost-work/README.md), a commit disappears, and you get it back.
 

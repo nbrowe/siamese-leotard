@@ -5,7 +5,14 @@
 set -euo pipefail
 
 cd work
-git pull --no-rebase --no-edit || true
+
+# Take the unfinished change to a new branch, and commit it there.
+git switch -c wet-track
+git commit -a -m "Allow for wet track"
+
+# Combine it with the latest main.
+git fetch
+git merge --no-edit origin/main || true
 
 # Replace the conflict with a line that does both jobs.
 sed -i '/^<<<<<<< /,/^>>>>>>> /c\      return Speed * (if Wet then 3 else 2) + Cars * 5;' \
@@ -14,4 +21,4 @@ sed -i '/^<<<<<<< /,/^>>>>>>> /c\      return Speed * (if Wet then 3 else 2) + C
 ./test.sh
 git add src/braking.adb
 git commit --no-edit
-git push
+git push -u origin wet-track

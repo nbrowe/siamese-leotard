@@ -138,7 +138,7 @@ script created. Labs never change the engineer's global Git settings.
 | Lab | Module | The check passes when |
 |---|---|---|
 | `first-push` | 1 | The engineer's commit is on the server |
-| `upstream-conflict` | 2 | Both people's changes are on the server and the tests pass |
+| `upstream-conflict` | 2 | The engineer's branch has both people's changes and passes its tests, and `main` hasn't changed |
 | `tag-clash` | 2 | The local tag matches the server's, which hasn't changed |
 | `lost-work` | 2 | The deleted commit is back on a branch |
 | `rejected-push` | 4 | The work reached the server without changing protected branches or tags, or losing the coworker's commit |
@@ -149,7 +149,9 @@ script created. Labs never change the engineer's global Git settings.
 
 `upstream-conflict` and `bisect` need `gprbuild`, and say so if it's missing.
 
-In `upstream-conflict`, both people change the same calculation, and each adds a
+In `upstream-conflict`, the engineer starts with an uncommitted change on `main`,
+moves it to a `wet-track` branch, and merges the newer `main` into it, as in
+Module 2. Both people change the same calculation, and each adds a
 test. Keeping only one side compiles but fails the other person's test. The
 instructions have engineers run the tests before committing the merge.
 
