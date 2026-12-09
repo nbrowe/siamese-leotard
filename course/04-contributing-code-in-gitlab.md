@@ -209,6 +209,37 @@ change is large.
    reason. You'll respond to each one without losing anyone's work.
 2. Follow the steps above to add yourself to `switchyard`. You've finished when your merge request says **Merged**.
 
+## Check yourself
+
+Choose an answer for each question, then select **Show the answers** to check.
+
+1. GitLab rejects your push because `main` is a protected branch. What do you do?
+
+    - A. Move your commit to a new branch, push that, and open a merge request
+    - B. Push again with `--force`
+    - C. Ask a maintainer to remove the protection
+
+2. A reviewer asks you to change something in your merge request. How do you make the change?
+
+    - A. Close the merge request and open a new one
+    - B. Paste the new code into a comment
+    - C. Commit the change on the same branch and push it
+
+3. When should you use a fork instead of a branch?
+
+    - A. For every change
+    - B. When you can't push to the project, or want to experiment
+    - C. Only when you change files that have a code owner
+
+<details>
+<summary>Show the answers</summary>
+
+1. **A.** Protected branches only take changes through merge requests. That's how `main` keeps working for everyone.
+2. **C.** The merge request updates itself when you push, so the reviewer sees the new commit.
+3. **B.** Use a branch for everyday work on a project you can push to.
+
+</details>
+
 ## Recap
 
 - **Protected branches keep `main` working.** In the lab, you moved your commit to a branch instead of forcing it.

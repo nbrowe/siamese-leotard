@@ -95,12 +95,23 @@ expect_rejected rejected-push "a forced push" "Dana's commit is gone" \
 
 if command -v gprbuild > /dev/null; then
   expect_rejected upstream-conflict "a forced push" "Dana's commit is gone" \
-    "git push --force"
+    "git commit -qam 'Allow for wet track' && git push --force"
+  expect_rejected upstream-conflict "a correct answer pushed to main" \
+    "straight to main" "git commit -qam 'Allow for wet track'
+      git pull --no-rebase --no-edit
+      sed -i '/^<<<<<<< /,/^>>>>>>> /c\\      return Speed * (if Wet then 3 else 2) + Cars * 5;' \\
+        src/braking.adb
+      git commit -a --no-edit && git push"
+  expect_rejected upstream-conflict "a branch without Dana's work" \
+    "doesn't have Dana's latest work" "git switch -c wet-track
+      git commit -qam 'Allow for wet track' && git push -u origin wet-track"
   for side in ours theirs; do
     expect_rejected upstream-conflict "keeping only one side ($side)" \
-      "fails its tests" "git pull --no-rebase --no-edit
+      "fails its tests" "git switch -c wet-track
+        git commit -qam 'Allow for wet track'
+        git fetch && git merge --no-edit origin/main
         git checkout --$side src/braking.adb
-        git commit -a --no-edit && git push"
+        git commit -a --no-edit && git push -u origin wet-track"
   done
 
   yard=$temp/switchyard

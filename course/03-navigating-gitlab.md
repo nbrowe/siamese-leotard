@@ -137,13 +137,47 @@ Next, create an issue:
 3. Add a comment that says only `/close`. This is a quick action, and it closes the issue when you save the comment.
    Module 4 has more of them.
 
-### Answers
+<details>
+<summary>Show the answers</summary>
 
 1. "Add tests". Open `tests/test_braking.adb` and select **History**.
 2. "Add stopping distance program". Open `src/braking.adb` and select **Blame**.
 3. One, `src/braking.adb`. Use **Compare revisions**.
 4. `.gitlab-ci.yml`. Search for `ADA_IMAGE`.
 5. `.gitlab/CODEOWNERS`. Search for `src`, or press `t` and type "owners".
+
+</details>
+
+## Check yourself
+
+Choose an answer for each question, then select **Show the answers** to check.
+
+1. The network is down. What can you still do?
+
+    - A. Nothing, because Git needs GitLab
+    - B. Only read files you've already opened
+    - C. Commit on your computer, and push when the network is back
+
+2. You want to know why a line of code was changed. Where do you look?
+
+    - A. **Blame**, then the message of the commit it shows
+    - B. The project's `README.md`
+    - C. **Build > Pipelines**
+
+3. Something worked in release `v1.0` and doesn't work on a branch. What's the quickest way to see what changed?
+
+    - A. Read every commit since the release
+    - B. Use **Code > Compare revisions** with the branch and `v1.0`
+    - C. Create an issue and wait for someone to explain it
+
+<details>
+<summary>Show the answers</summary>
+
+1. **C.** Git runs on your computer. You need GitLab only to share your work or get your team's.
+2. **A.** Blame shows who changed each line last, and the commit message says why.
+3. **B.** Compare revisions shows every difference between the two versions on one page.
+
+</details>
 
 ## Recap
 

@@ -25,6 +25,7 @@ and tells you if you use one:
 - Put a blank line before a list.
 - Indent nested lists, and extra paragraphs inside lists, by 4 spaces.
 - Don't indent code blocks or put them inside lists.
+- Put a blank line after `</summary>` in a `<details>` block.
 
 Put images in `site/images/`, and add them to a page like this:
 
@@ -61,6 +62,12 @@ Each lab is a folder in `labs/` with four files:
 | `start.sh` | Sets up the problem |
 | `check.sh` | Succeeds when the problem is solved |
 | `solve.sh` | Solves it, for instructors and tests |
+
+If a course page already teaches the lab's commands, write the README as a goal for the engineer to work
+out. Put two or three hints, then the full steps, in `<details>` blocks, from gentlest to most specific,
+and end with a short section on why it mattered. `labs/upstream-conflict/README.md` is an example. Keep
+walkthroughs for `first-push`, for tools the course introduces only in the lab, and for anything that
+rewrites history.
 
 Before `start.sh` runs, `labs/lab` creates a practice server and two clones of it: `work`
 for the engineer, and `dana` for a pretend coworker. The tests find new labs by themselves.

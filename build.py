@@ -47,6 +47,7 @@ MISMATCHES = {
     r"^ {1,3}([-*]|\d+\.) ": "indent nested lists by 4 spaces",
     r"^\n {1,3}\S": "indent paragraphs in lists by 4 spaces",
     r"^(?![-*] |[#>|\s]|\d+\. ).+\n([-*]|\d+\.) ": "put a blank line before a list",
+    r"</summary>\n(?!\n)": "put a blank line after </summary>",
 }
 
 
@@ -93,9 +94,14 @@ def render(page):
     """Turn one Markdown file into HTML."""
     text = (COURSE / page).read_text(encoding="utf-8")
     check_markdown(page, text)
+    # GitLab renders Markdown inside <details>. Python-Markdown needs to be asked.
+    text = re.sub(r"^<details>", '<details markdown="1">', text, flags=re.M)
     html = markdown.markdown(
-        text, extensions=["fenced_code", "tables", "toc", "sane_lists"]
+        text,
+        extensions=["fenced_code", "tables", "toc", "sane_lists", "md_in_html"],
     )
+    # Older versions of Python-Markdown wrap <summary> in a paragraph.
+    html = re.sub(r"<p>(<summary>.*?</summary>)</p>", r"\1", html)
     html = re.sub(
         r'href="([^"]+)"',
         lambda match: f'href="{fix_link(page, match[1])}"',

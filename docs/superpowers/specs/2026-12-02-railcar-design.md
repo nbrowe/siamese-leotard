@@ -61,8 +61,8 @@ Jira, Confluence, and merge request templates are out of scope.
 | Command card | Everyday commands, on one printed sheet | None |
 
 Each module page follows the same order: what you'll learn, new terms, concepts, the
-commands, the same steps in VS Code, common mistakes, the lab, and a recap of
-what was learned. The recap ties the lab back to the goals at the top of the
+commands, the same steps in VS Code, common mistakes, the lab, a short
+multiple-choice quiz with its answers folded away below it, and a recap of what was learned. The recap ties the lab back to the goals at the top of the
 page. `git gui` gets one short mention on the setup page.
 
 Modules read like a patient coworker walking a fairly new engineer through the move
@@ -125,6 +125,12 @@ Each lab lives in `labs/<name>/` with its instructions and three short scripts:
 `start.sh`, `check.sh`, and `solve.sh`. Instructors can use the last one as the
 answer, and the tests use it too.
 
+`first-push` walks through every command. After that, a lab whose commands are
+already on a course page gives the goal and lets the engineer work it out. Hints,
+then the full steps, are folded away in `<details>` blocks, and a short section
+after the check explains why it mattered. Labs for tools that the course
+introduces only in the lab, and labs that rewrite history, stay as walkthroughs.
+
 Labs run in `~/railcar-labs/<name>`, with a local bare repo acting as the server
 and scripted commits from a "coworker". Reset deletes only folders that the lab
 script created. Labs never change the engineer's global Git settings.
@@ -132,7 +138,7 @@ script created. Labs never change the engineer's global Git settings.
 | Lab | Module | The check passes when |
 |---|---|---|
 | `first-push` | 1 | The engineer's commit is on the server |
-| `upstream-conflict` | 2 | Both people's changes are on the server and the tests pass |
+| `upstream-conflict` | 2 | The engineer's branch has both people's changes and passes its tests, and `main` hasn't changed |
 | `tag-clash` | 2 | The local tag matches the server's, which hasn't changed |
 | `lost-work` | 2 | The deleted commit is back on a branch |
 | `rejected-push` | 4 | The work reached the server without changing protected branches or tags, or losing the coworker's commit |
@@ -143,7 +149,9 @@ script created. Labs never change the engineer's global Git settings.
 
 `upstream-conflict` and `bisect` need `gprbuild`, and say so if it's missing.
 
-In `upstream-conflict`, both people change the same calculation, and each adds a
+In `upstream-conflict`, the engineer starts with an uncommitted change on `main`,
+moves it to a `wet-track` branch, and merges the newer `main` into it, as in
+Module 2. Both people change the same calculation, and each adds a
 test. Keeping only one side compiles but fails the other person's test. The
 instructions have engineers run the tests before committing the merge.
 
@@ -197,7 +205,7 @@ quick actions running from a comment template. The 18.11 docs don't mention it.
 These can be added later if people ask for them:
 
 - **Site search:** the browser's Find works on `everything.html`.
-- **Quizzes and progress tracking:** the labs already show whether someone gets it.
+- **Progress tracking:** the labs and quizzes already show whether someone gets it.
 - **A simulated terminal:** engineers practice in a real one.
 
 ## Build order

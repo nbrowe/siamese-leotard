@@ -20,6 +20,18 @@ tests/test-labs.sh > lab-results.txt 2>&1
 
 If Python and its `markdown` package are installed, also run `tests/test-build.sh`.
 
+## Quiz answers
+
+Run `python3 build.py`, then open `public/01-getting-familiar-with-git.html` in Firefox. In GitLab, open
+`course/01-getting-familiar-with-git.md`.
+
+| # | Do this | Expected result | Firefox | GitLab |
+|---|---|---|---|---|
+| 1 | Scroll to **Check yourself** | The answers are hidden behind **Show the answers** | | |
+| 2 | Select **Show the answers** | A numbered list with bold letters appears, not raw Markdown | | |
+| 3 | Close the answers, then open the print preview | The answers are shown on the page | | n/a |
+| 4 | Close the print preview | The answers are hidden again | | n/a |
+
 ## VS Code
 
 Run this once each on RHEL 9 and Windows 11. Start with a fresh lab:
@@ -31,15 +43,15 @@ code ~/railcar-labs/upstream-conflict/work
 
 | # | Do this | Expected result | RHEL 9 | Win 11 |
 |---|---|---|---|---|
-| 1 | Select **Source Control** | It opens with no changes listed | | |
-| 2 | Add a line to `README.md` and save it | The file is under **Changes**, and selecting it shows both versions | | |
-| 3 | Select **+**, type a message, and select **Commit** | The button changes to **Sync Changes** | | |
-| 4 | In the terminal, run `git pull --no-rebase --no-edit` | `braking.adb` is under **Merge Changes** | | |
-| 5 | Select the file, then **Resolve in Merge Editor** | Both versions and a result are shown | | |
-| 6 | Combine the two lines, then select **Complete Merge** | The file moves to **Staged Changes** | | |
-| 7 | In the terminal, run `./test.sh` | All three tests pass | | |
-| 8 | Select **Commit**, then **Sync Changes** | `./labs/lab check upstream-conflict` passes | | |
-| 9 | Select the branch name in the bottom left corner, then **Create new branch** | The name changes to the new branch | | |
+| 1 | Select **Source Control** | `braking.adb` and `test_braking.adb` are under **Changes** | | |
+| 2 | Select `braking.adb` | Both versions are shown side by side | | |
+| 3 | Select the branch name in the bottom left corner, then **Create new branch**, and enter `wet-track` | The name changes to `wet-track`, and both files are still under **Changes** | | |
+| 4 | Select **+** beside **Changes**, type a message, and select **Commit** | The button changes to **Publish Branch** | | |
+| 5 | In the terminal, run `git fetch`, then `git merge --no-edit origin/main` | `braking.adb` is under **Merge Changes** | | |
+| 6 | Select the file, then **Resolve in Merge Editor** | Both versions and a result are shown | | |
+| 7 | Combine the two lines, then select **Complete Merge** | The file moves to **Staged Changes** | | |
+| 8 | In the terminal, run `./test.sh` | All three tests pass | | |
+| 9 | Select **Commit**, then **Publish Branch** | `./labs/lab check upstream-conflict` passes | | |
 
 If a name on the screen doesn't match, update the VS Code section of the module.
 

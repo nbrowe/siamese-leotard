@@ -277,6 +277,44 @@ Now it's your turn. In [the first-push lab](../labs/first-push/README.md), you'l
 file, look at the difference, commit it, and push it to a practice server. The server is only
 a folder on your computer, so there's nothing you can break.
 
+## Check yourself
+
+Choose an answer for each question, then select **Show the answers** to check.
+
+1. You've just run `git commit`. When can your team get your change?
+
+    - A. Now, the same as a check-in in Synergy
+    - B. After you run `git push`
+    - C. After a build manager approves it
+
+2. What do you need to do before you edit a file?
+
+    - A. Run `git checkout` on it
+    - B. Lock it on the server
+    - C. Nothing. Open it, change it, and save it.
+
+3. You've changed two files, but you've finished only one of them. How do you commit only the finished one?
+
+    - A. Run `git add` on the finished file, then commit
+    - B. Undo the changes to the other file first
+    - C. Commit both, and fix the unfinished one later
+
+4. The server rejects your push because a coworker pushed first. What do you do?
+
+    - A. Run `git push --force`
+    - B. Delete your clone and start over
+    - C. Pull, run the tests, and push again
+
+<details>
+<summary>Show the answers</summary>
+
+1. **B.** Committing saves your change only on your computer. Pushing shares it.
+2. **C.** Git notices changes by itself. Be careful, because `git checkout` on a file throws away your edits.
+3. **A.** Only staged changes go into a commit, so the unfinished file stays out.
+4. **C.** Pulling combines your work with your coworker's. `--force` could erase their commit.
+
+</details>
+
 ## Recap
 
 You followed one change from your editor to your team, then made one yourself:
