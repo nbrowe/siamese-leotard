@@ -4,7 +4,7 @@ You and your coworker Dana are both working on a program that works out how much
 stop. You made it allow for wet track. Dana made it allow for long trains, which need more room. You both
 changed the same line, and Dana pushed first.
 
-In this lab, you'll combine the two changes and prove that the result works. You need `gprbuild`.
+You need `gprbuild` for this lab.
 
 ## Start the lab
 
@@ -17,67 +17,64 @@ cd ~/railcar-labs/upstream-conflict/work
 
 Your change is already committed. Run `git show` to read it, and `./test.sh` to see that it works.
 
-## Find the conflict
+## Your goal
 
-1. Run `git push`. The server turns it down with "fetch first", because Dana's commit got there before
-   yours.
-2. Run `git pull --no-rebase --no-edit` to get Dana's commit. Git combines what it can, then stops:
+Get your commit onto the server without losing Dana's, so that the code on the server passes all of its tests.
 
-   ```text
-   Auto-merging src/braking.adb
-   CONFLICT (content): Merge conflict in src/braking.adb
-   Auto-merging tests/test_braking.adb
-   Automatic merge failed; fix conflicts and then commit the result.
-   ```
+Try it without help first. Module 2 has every command you need. If you get stuck, open one hint at a time.
 
-   Both tests were combined without any trouble. Only the calculation needs your help.
+If you get lost partway through a merge, `git merge --abort` takes you back to where you started.
 
-3. Open `src/braking.adb`. Git has marked the conflict. Your version is above the `=======` line, and
-   Dana's is below it:
+<details>
+<summary>Hint 1: Where do I start?</summary>
 
-   ```text
-   <<<<<<< HEAD
-         return Speed * (if Wet then 3 else 2);
-   =======
-         return Speed * 2 + Cars * 5;
-   >>>>>>> eb24d105af599d1c8d13a0a499a209fbe2c803a3
-   ```
+Run `git push` and read what the server says. Then do what Module 1 says to do when someone else pushed first.
 
-Before you edit anything, say what each line is trying to do. Yours uses a bigger number when the track is
-wet. Dana's adds 5 meters for each car.
+</details>
 
-## Try the obvious answer
+<details>
+<summary>Hint 2: Git says there's a conflict. Now what?</summary>
 
-It's tempting to keep your own line, since you know it works. Try it, so you can see what happens:
+Open the file that Git names. Before you change anything, say out loud what your line does, and what Dana's line does.
+The right answer might not be either one.
 
-1. Delete the three marker lines and Dana's line, then save the file.
-2. Run `./test.sh`. It compiles, but Dana's test fails:
+</details>
 
-   ```text
-   FAIL: long train: expected 40, but got 20
-   pass: dry track
-   pass: wet track
-   ```
+<details>
+<summary>Hint 3: It compiles, but a test fails.</summary>
 
-This is why you always run the tests before you commit a merge. Git can tell that you've removed the
-markers, but it can't tell whether the code still does its job. Without the tests, you would've quietly
-undone Dana's work.
+Read the name of the test that fails. Whose change does it check? Something from that person's line is missing from
+yours.
 
-## Combine both changes
+</details>
 
-1. Change the line so that it does both jobs:
+<details>
+<summary>Show the steps</summary>
 
-   ```ada
-         return Speed * (if Wet then 3 else 2) + Cars * 5;
-   ```
+1. Run `git push`. The server turns it down with "fetch first", because Dana's commit got there before yours.
+2. Run `git pull --no-rebase --no-edit`. Git combines the tests by itself, but stops at a conflict in
+   `src/braking.adb`.
+3. Open `src/braking.adb`. Your line is above `=======`, and Dana's is below it.
 
-2. Run `./test.sh` again. All three tests pass.
-3. Run `git add src/braking.adb` to tell Git that the conflict is settled.
-4. Run `git commit --no-edit` to finish the merge with Git's standard message.
-5. Run `git push`.
+```text
+<<<<<<< HEAD
+      return Speed * (if Wet then 3 else 2);
+=======
+      return Speed * 2 + Cars * 5;
+>>>>>>> eb24d105af599d1c8d13a0a499a209fbe2c803a3
+```
 
-If you get lost partway through, run `git merge --abort`. It takes you back to where you were before the
-pull, so you can start again.
+Yours uses a bigger number on wet track. Dana's adds 5 meters for each car. Replace all five lines with one that does
+both:
+
+```ada
+      return Speed * (if Wet then 3 else 2) + Cars * 5;
+```
+
+4. Run `./test.sh`. All three tests pass.
+5. Run `git add src/braking.adb`, then `git commit --no-edit`, then `git push`.
+
+</details>
 
 ## Check your work
 
@@ -87,6 +84,19 @@ Go back to your `railcar` folder and run:
 ./labs/lab check upstream-conflict
 ```
 
-The check builds a fresh copy of what's on the server and runs its tests.
+The check builds a fresh copy of what's on the server and runs its tests. If it says "Not yet", it tells you what's
+missing.
 
 To start over, run `./labs/lab reset upstream-conflict`. This deletes your work in the lab.
+
+## Why the tests mattered
+
+Many people keep their own line at first, because they know it works. It compiles, and Git is satisfied once the
+markers are gone, but Dana's long-train test fails:
+
+```text
+FAIL: long train: expected 40, but got 20
+```
+
+Without the tests, you would've quietly undone Dana's work, and nobody would've noticed until a long train needed
+to stop. Git can tell that you settled a conflict, but only the tests can tell that the code still does its job.

@@ -33,9 +33,11 @@ The [advanced labs](course/advanced-git.md) are for people who finish early, or 
 
 ## Talking points
 
+- **Every lab after `first-push`:** the README gives a goal, with hints and the full steps folded away. Let people try for a few minutes
+  before they open a hint, and ask what the message on their screen says before you give one yourself.
 - **Day 1:** Committing saves your work, and pushing shares it. Come back to this all week, because it's the biggest change from Synergy.
-- **Day 2:** Ask "what did each person want?" before anyone touches a conflict. Let the class keep the wrong side and watch the test fail. It's more
-  convincing than telling them.
+- **Day 2:** Ask "what did each person want?" before anyone touches a conflict. Many people will keep the wrong side by themselves and see the test
+  fail. If someone gets it right first time, ask them what would've happened if they'd kept only their own line.
 - **Day 3:** Use blame on a real project that people know, and read the commit message out loud. If it's useless, you've made the case for good ones.
 - **Day 4:** A rejected push is GitLab protecting someone's work. Nobody needs `git push --force` in this course, except in the `filter-repo` lab.
 - **Day 5:** Break something on purpose and fix it in front of everyone.

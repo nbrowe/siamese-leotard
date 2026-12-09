@@ -15,61 +15,65 @@ Run these commands from your `railcar` folder:
 cd ~/railcar-labs/rejected-push/work
 ```
 
-You've already made a commit that shortens the brake delay, and tagged it `v2.0`.
+You've already made a commit on `main` that shortens the brake delay, and tagged it `v2.0`.
 
-## 1. A protected branch
+## Your goal
 
-Run `git push`. The server turns it down:
+1. Get your commit onto the server, on a branch called `faster-brakes`, without losing anyone else's work.
+2. Try to push your `v2.0` tag, and decide what to do about it.
+3. Leave your own `main` matching the server's.
 
-```text
-remote: GitLab: You are not allowed to push code to protected branches on this project.
-```
+Try it without help first. Read each message all the way through before you do anything, because each one tells you
+something different. The common mistakes tables in Modules 2 and 4 cover the first two. If you get stuck, open the hint for
+the message you're seeing.
 
-You committed to `main`, which is protected so that every change gets reviewed first. You don't need
-to redo your work. You only need to put it on a branch of its own:
+<details>
+<summary>Hint: "not allowed to push code to protected branches"</summary>
 
-1. Run `git switch -c faster-brakes`. This creates a branch that includes your commit, and moves you to
-   it.
-2. Run `git push -u origin faster-brakes`. The `-u` links your branch to the server's, so that later you
-   can run `git push` by itself.
+You committed to `main`, which only takes changes through merge requests. You don't need to redo your work. Put it on a branch
+of its own, and push that branch instead.
 
-## 2. A branch with someone else's commits
+</details>
 
-That push was turned down too, but for a different reason:
+<details>
+<summary>Hint: "(fetch first)"</summary>
 
-```text
-! [rejected]        faster-brakes -> faster-brakes (fetch first)
-```
+Someone already pushed to a branch with the same name, and you don't have their commit. Combine their work with yours, the same
+way you do when someone pushes to `main` before you.
 
-Dana already pushed a commit to a branch with the same name, and you don't have it. Forcing your push
-would erase Dana's work. Combine the two instead:
+</details>
 
-1. Run `git pull --no-rebase --no-edit origin faster-brakes`.
-2. In a real project, build and run the tests now, because nobody has tried both changes together.
-3. Run `git push -u origin faster-brakes` again. This time, the server accepts it.
+<details>
+<summary>Hint: "not allowed to create this tag as it is protected"</summary>
 
-## 3. A protected tag
+There's nothing you can fix here. Who's allowed to create release tags? What should happen to your own copy of the tag, so it
+doesn't clash with theirs later?
 
-Run `git push origin v2.0`:
+</details>
 
-```text
-remote: GitLab: You are not allowed to create this tag as it is protected.
-```
+<details>
+<summary>Hint: My main still has the commit</summary>
 
-Release tags are protected so that a release happens only when the team means it to. There's nothing to
-fix here. Ask a maintainer to create the tag, and delete yours with `git tag -d v2.0` so that it doesn't
-clash with theirs later.
+Your commit is safe on your new branch now. Move your `main` back to where the server's is. Module 2's common mistakes table has
+the command.
 
-## Tidy up
+</details>
 
-Your own `main` still has the commit that the server turned down. Put it back to match the server:
+<details>
+<summary>Show the steps</summary>
 
-```bash
-git branch --force main origin/main
-```
+1. Run `git push`. The server turns it down, because `main` is protected.
+2. Run `git switch -c faster-brakes`. This creates a branch that includes your commit, and moves you to it.
+3. Run `git push -u origin faster-brakes`. The server turns it down with "fetch first", because Dana already pushed to a branch
+   called `faster-brakes`.
+4. Run `git pull --no-rebase --no-edit origin faster-brakes`. In a real project, build and run the tests now, because nobody has
+   tried both changes together.
+5. Run `git push -u origin faster-brakes` again. This time, the server accepts it.
+6. Run `git push origin v2.0`. The server turns it down, because release tags are protected.
+7. Run `git tag -d v2.0`, and ask a maintainer to create the tag.
+8. Run `git branch --force main origin/main`. This moves only your copy of `main` back to match the server's.
 
-This moves only your copy of `main`. Your work is safe on `faster-brakes`, where your next step in GitLab
-would be to open a merge request.
+</details>
 
 ## Check your work
 
@@ -80,3 +84,14 @@ Go back to your `railcar` folder and run:
 ```
 
 To start over, run `./labs/lab reset rejected-push`. This deletes your work in the lab.
+
+## Why none of these needed --force
+
+Each rejection was GitLab protecting something:
+
+- **The protected branch** keeps `main` reviewed. Moving your commit to a branch kept your work, and your next step would be to
+  open a merge request.
+- **"Fetch first"** protected Dana's commit. Forcing your push would have erased it.
+- **The protected tag** keeps releases deliberate. Only people the team chose can say "this is version 2.0".
+
+When a push is rejected, read the message. It almost always tells you which of these happened.

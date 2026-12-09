@@ -62,6 +62,12 @@ Each lab is a folder in `labs/` with four files:
 | `check.sh` | Succeeds when the problem is solved |
 | `solve.sh` | Solves it, for instructors and tests |
 
+If a module already teaches the lab's commands, write the README as a goal for the engineer to work
+out. Put two or three hints, then the full steps, in `<details>` blocks, from gentlest to most specific,
+and end with a short section on why it mattered. `labs/upstream-conflict/README.md` is an example. Keep
+walkthroughs for `first-push`, for tools the course introduces only in the lab, and for anything that
+rewrites history.
+
 Before `start.sh` runs, `labs/lab` creates a practice server and two clones of it: `work`
 for the engineer, and `dana` for a pretend coworker. The tests find new labs by themselves.
 

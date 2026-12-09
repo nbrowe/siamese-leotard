@@ -125,6 +125,12 @@ Each lab lives in `labs/<name>/` with its instructions and three short scripts:
 `start.sh`, `check.sh`, and `solve.sh`. Instructors can use the last one as the
 answer, and the tests use it too.
 
+`first-push` walks through every command. After that, a lab whose commands are
+already in a module gives the goal and lets the engineer work it out. Hints, then
+the full steps, are folded away in `<details>` blocks, and a short section after
+the check explains why it mattered. Labs that teach a new tool once, or that
+rewrite history, stay as walkthroughs.
+
 Labs run in `~/railcar-labs/<name>`, with a local bare repo acting as the server
 and scripted commits from a "coworker". Reset deletes only folders that the lab
 script created. Labs never change the engineer's global Git settings.
