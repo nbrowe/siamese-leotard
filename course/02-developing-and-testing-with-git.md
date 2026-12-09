@@ -274,6 +274,44 @@ This module has three labs. Each one sets up a small disaster on your computer f
 2. In [tag clash](../labs/tag-clash/README.md), you and Dana use the same tag for different versions.
 3. In [lost work](../labs/lost-work/README.md), a commit disappears, and you get it back.
 
+## Check yourself
+
+Choose an answer for each question, then select **Show the answers** to check.
+
+1. You added units to a message, and Dana shortened the same message. Git reports a conflict. What's the right result?
+
+    - A. Your version, because you're the one merging
+    - B. Dana's version, because it's already on `main`
+    - C. A new version that has the units and the shorter message
+
+2. You've removed the conflict markers, and the file looks right. What do you do before you commit?
+
+    - A. Build the program and run the tests
+    - B. Nothing. Git has checked that the merge worked.
+    - C. Push it, so the pipeline can check it
+
+3. You pushed your branch yesterday, and now you want the newest work from `main`. Which should you use?
+
+    - A. `git rebase origin/main`
+    - B. `git merge origin/main`
+    - C. Either one. They do the same thing.
+
+4. Your tag `v1.0` and the server's `v1.0` point to different commits. What do you do?
+
+    - A. Delete yours and fetch the server's
+    - B. Push yours with `--force`
+    - C. Ask everyone else to delete theirs
+
+<details>
+<summary>Show the answers</summary>
+
+1. **C.** Both of you had a reason for your change. Keeping only one side undoes the other person's work.
+2. **A.** Git can tell that you settled the conflict, but not that the code works.
+3. **B.** Rebasing replaces commits with new copies, so rebase only commits that you haven't pushed.
+4. **A.** The server's tags are the real ones, because everyone else uses them.
+
+</details>
+
 ## Recap
 
 - **A branch keeps your work separate.** You can commit freely without affecting `main`.

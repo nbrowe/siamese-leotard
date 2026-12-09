@@ -54,6 +54,11 @@ th { background: var(--soft); }
 .item { background: var(--soft); border: 1px solid var(--ink); margin-top: 0.4rem; padding: 0.2rem 0.5rem; }
 .item.new { border: 3px solid var(--accent); }
 
+/* Folded-away answers */
+
+details { border-left: 4px solid var(--line); margin: 1rem 0; padding: 0.2rem 0.8rem; }
+summary { color: var(--accent); cursor: pointer; font-weight: bold; }
+
 @media screen {
   .demo li { display: none; }
   .demo li.current { display: block; margin-left: 0; }

@@ -51,6 +51,14 @@ expect_text 01-getting-familiar-with-git.html \
 expect_text 01-getting-familiar-with-git.html \
   '<script src="demos/edit-commit-push.js">' "animations"
 expect_text everything.html 'data-demo="edit-commit-push"' "everything page"
+expect_text 01-getting-familiar-with-git.html \
+  '<summary>Show the answers</summary>' "quiz answers are folded away"
+
+fresh_copy
+printf '\n<details>\n<summary>More</summary>\n\n1. **Bold** answer\n\n</details>\n' \
+  >> "$work/copy/course/index.md"
+expect_text index.html '<li><strong>Bold</strong> answer</li>' \
+  "Markdown inside <details>"
 
 fresh_copy
 mkdir "$work/copy/site/images"
@@ -72,5 +80,7 @@ expect_error '- one\n  - two' 'indent nested lists by 4 spaces'
 expect_error 'Some text:\n- one' 'put a blank line before a list'
 expect_error '**Bold text:**\n- one' 'put a blank line before a list'
 expect_error '**Bold text:**\n1. one' 'put a blank line before a list'
+expect_error '<details>\n<summary>More</summary>\nText' \
+  'put a blank line after </summary>'
 
 [ "$failures" -eq 0 ]

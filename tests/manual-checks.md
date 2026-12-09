@@ -20,6 +20,17 @@ tests/test-labs.sh > lab-results.txt 2>&1
 
 If Python and its `markdown` package are installed, also run `tests/test-build.sh`.
 
+## Quiz answers
+
+Run `python3 build.py`, then open `public/01-getting-familiar-with-git.html` in Firefox and in GitLab.
+
+| # | Do this | Expected result | Firefox | GitLab |
+|---|---|---|---|---|
+| 1 | Scroll to **Check yourself** | The answers are hidden behind **Show the answers** | | |
+| 2 | Select **Show the answers** | A numbered list with bold letters appears, not raw Markdown | | |
+| 3 | Close the answers, then open the print preview | The answers are shown on the page | | n/a |
+| 4 | Close the print preview | The answers are hidden again | | n/a |
+
 ## VS Code
 
 Run this once each on RHEL 9 and Windows 11. Start with a fresh lab:

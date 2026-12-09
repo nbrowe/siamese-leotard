@@ -176,6 +176,37 @@ Fix the `broken-pipeline` branch in your fork of `switchyard`. If you haven't ma
 
 You've finished when both jobs pass. Don't open a merge request for this one, so that the branch stays broken for the next person.
 
+## Check yourself
+
+Choose an answer for each question, then select **Show the answers** to check.
+
+1. A job log shows a dozen errors. Which one do you fix first?
+
+    - A. The last one
+    - B. The longest one
+    - C. The first one
+
+2. The program builds now, but a test fails. What do you do?
+
+    - A. Turn off the test so the pipeline passes
+    - B. Read the code and the test to find out which one is wrong
+    - C. Run the job again
+
+3. Your code works on your computer but fails in GitLab. What's a likely cause?
+
+    - A. A file you haven't committed. Run `git status` to check.
+    - B. GitLab is running an old copy of your code
+    - C. Your computer is faster than the runner
+
+<details>
+<summary>Show the answers</summary>
+
+1. **C.** Later errors are often caused by the first one.
+2. **B.** A failing test is information. Running the job again won't change your code, and turning off the test hides the problem.
+3. **A.** The runner starts from a clean copy of what you pushed, so it doesn't have files that are only on your computer.
+
+</details>
+
 ## Recap
 
 - **GitLab builds and tests every push on a clean computer.** The instructions are in `.gitlab-ci.yml`.

@@ -61,8 +61,8 @@ Jira, Confluence, and merge request templates are out of scope.
 | Command card | Everyday commands, on one printed sheet | None |
 
 Each module page follows the same order: what you'll learn, new terms, concepts, the
-commands, the same steps in VS Code, common mistakes, the lab, and a recap of
-what was learned. The recap ties the lab back to the goals at the top of the
+commands, the same steps in VS Code, common mistakes, the lab, a short
+multiple-choice quiz with its answers below it, and a recap of what was learned. The recap ties the lab back to the goals at the top of the
 page. `git gui` gets one short mention on the setup page.
 
 Modules read like a patient coworker walking a fairly new engineer through the move
@@ -197,7 +197,7 @@ quick actions running from a comment template. The 18.11 docs don't mention it.
 These can be added later if people ask for them:
 
 - **Site search:** the browser's Find works on `everything.html`.
-- **Quizzes and progress tracking:** the labs already show whether someone gets it.
+- **Progress tracking:** the labs and quizzes already show whether someone gets it.
 - **A simulated terminal:** engineers practice in a real one.
 
 ## Build order
